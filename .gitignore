@@ -221,3 +221,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Large datasets & trained artifacts
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*.csv
+data/processed/*.npz
+artifacts/*.pkl
+
+# OS / VS Code local files
+.DS_Store
+.vscode/*
+!.vscode/settings.json
