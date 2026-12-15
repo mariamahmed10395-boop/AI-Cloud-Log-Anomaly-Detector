@@ -40,9 +40,22 @@ def normalize_aws(file_path: str, target_count: int | None = None, random_state:
     src_col = df["eventSource"].fillna("unknown").astype(str).str.split(".").str[0]
     ev_col = df["eventName"].fillna("UnknownEvent").astype(str)
     usr_col = df["userIdentitytype"].fillna("Unknown").astype(str)
+    etype_col = df["eventType"].fillna("none").astype(str)
+    ua_col = df["userAgent"].fillna("none").astype(str).str.slice(0, 40)
 
     messages = (
-        "AWS " + src_col + " " + ev_col + " user=" + usr_col + " status=" + err_col
+        "AWS "
+        + src_col
+        + " "
+        + ev_col
+        + " type="
+        + etype_col
+        + " user="
+        + usr_col
+        + " status="
+        + err_col
+        + " ua="
+        + ua_col
     ).apply(clean_text)
 
     return pd.DataFrame({
