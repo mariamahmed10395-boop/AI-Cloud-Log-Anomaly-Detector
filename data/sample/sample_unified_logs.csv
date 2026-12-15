@@ -1,0 +1,501 @@
+timestamp,source_type,event_message,label,template_id
+13609,linux,[<0211fc74>] sys_rt_sigprocmask+<HEX>/<HEX>,0,331
+22793,linux,connection from <IP> () at Tue Jan 31 14:44:36 2006,1,212
+18854,linux,Out of Memory: Killed process 4933 (httpd).,0,271
+2017-02-12 23:25:02+00:00,aws,AWS ec2 DescribeVolumeStatus user=Root status=OK,0,376
+2019-08-21 14:22:51+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.UnauthorizedOperation,1,378
+2020-01-13 08:19:11+00:00,aws,AWS elasticache DescribeCacheClusters user=IAMUser status=OK,1,377
+12893,linux,[<02114537>] do_page_fault+<HEX>/<HEX>,0,278
+5479,linux,ACPI: Interpreter disabled.,0,54
+21464,linux,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=<IP> user=test,1,213
+16420,linux,Out of Memory: Killed process 21791 (httpd).,0,271
+502,linux,Bluetooth: RFCOMM socket layer initialized,0,159
+2019-08-22 11:49:19+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+6966,linux,Freeing unused kernel memory: 144k freed,0,134
+15313,linux,Out of Memory: Killed process 3944 (httpd).,0,271
+21090,linux,warning: can't get client address: Connection reset by peer,0,223
+12619,linux,Out of Memory: Killed process 4708 (python).,0,271
+2019-08-22 22:55:46+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2017-03-05 13:46:20+00:00,aws,AWS elasticloadbalancing DescribeLoadBalancers user=IAMUser status=AccessDenied,1,378
+10466,linux,Out of Memory: Killed process 26574 (httpd).,0,271
+2019-08-01 02:47:24+00:00,aws,AWS ec2 DescribeSnapshots user=IAMUser status=OK,1,377
+19517,linux,Out of Memory: Killed process 7355 (httpd).,0,271
+17835,linux,Out of Memory: Killed process 30360 (httpd).,0,271
+3031,linux,connection from <IP> () at Tue Aug 2 00:41:01 2005,1,212
+2017-05-27 01:04:16+00:00,aws,AWS iam ListEntitiesForPolicy user=AssumedRole status=OK,0,377
+2019-08-22 11:12:04+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2019-08-23 09:40:12+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.UnauthorizedOperation,1,378
+18183,linux,Out of Memory: Killed process 32696 (httpd).,0,271
+2019-05-15 11:16:23+00:00,aws,AWS ec2 DescribeSnapshots user=IAMUser status=OK,1,377
+5147,linux,ALERT exited abnormally with [1],0,209
+18686,linux,Out of Memory: Killed process 1618 (sendmail).,0,271
+2019-08-22 07:49:37+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2017-05-26 18:27:05+00:00,aws,AWS iam ListUserPolicies user=AssumedRole status=OK,0,377
+2017-05-27 06:00:01+00:00,aws,AWS iam GetPolicyVersion user=AssumedRole status=OK,0,377
+13803,linux,Out of Memory: Killed process 15128 (python).,0,271
+2019-08-21 15:34:28+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2019-08-21 14:30:54+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.InstanceLimitExceeded,1,378
+13722,linux,Out of Memory: Killed process 14290 (python).,0,271
+2017-05-29 17:49:45+00:00,aws,AWS config GetResourceConfigHistory user=Root status=OK,0,376
+2017-05-26 18:27:04+00:00,aws,AWS cloudtrail DescribeTrails user=AssumedRole status=OK,0,377
+22036,linux,cupsd shutdown succeeded,0,160
+20206,linux,microcode: CPU0 already at revision <HEX> (current=<HEX>),0,146
+2020-09-02 02:00:09+00:00,aws,AWS s3 GetBucketTagging user=AWSAccount status=AccessDenied,0,380
+2017-05-27 01:59:59+00:00,aws,AWS ec2 DescribeRegions user=AssumedRole status=OK,0,377
+2019-08-21 15:27:02+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.UnauthorizedOperation,1,378
+8443,linux,Out of Memory: Killed process 12071 (httpd).,0,271
+11147,linux,Out of Memory: Killed process 29223 (httpd).,0,271
+2019-08-21 12:19:05+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.UnauthorizedOperation,1,378
+5456,linux,SELinux: Initializing.,0,31
+15710,linux,Out of Memory: Killed process 6291 (httpd).,0,271
+15412,linux,Out of Memory: Killed process 5701 (httpd).,0,271
+2020-09-09 02:00:16+00:00,aws,AWS s3 GetBucketTagging user=AWSAccount status=AccessDenied,0,380
+3995,linux,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=<IP> user=root,1,213
+986,linux,connection from <IP> (lns-vlq-45-tou-82-252-162-81.adsl.proxad.net) at Sat Jun 18 02:08:12 2005,1,212
+2019-06-27 17:37:17+00:00,aws,AWS ec2 DescribeSecurityGroups user=IAMUser status=OK,1,377
+2017-02-26 19:44:58+00:00,aws,AWS s3 GetBucketLocation user=Root status=OK,0,376
+2019-07-22 17:23:07+00:00,aws,AWS redshift DescribeClusterParameterGroups user=IAMUser status=AccessDenied,1,378
+2017-05-27 01:29:56+00:00,aws,AWS cloudtrail GetTrailStatus user=AssumedRole status=OK,0,377
+2019-08-23 14:13:17+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.UnauthorizedOperation,1,378
+20091,linux,rpc.idmapd startup succeeded,0,57
+5568,linux,IPv6 over IPv4 tunneling driver,0,137
+7614,linux,connection from <IP> (p54B83776.dip0.t-ipconnect.de) at Sun Nov 13 06:17:47 2005,1,212
+2019-08-23 00:59:20+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Server.InsufficientInstanceCapacity,1,378
+2019-08-23 20:44:55+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2019-08-21 08:05:42+00:00,aws,AWS elasticloadbalancing DescribeLoadBalancers user=AssumedRole status=OK,0,377
+8201,linux,Out of Memory: Killed process 10066 (httpd).,0,271
+2017-05-26 23:03:50+00:00,aws,AWS iam ListEntitiesForPolicy user=AssumedRole status=OK,0,377
+2019-08-21 14:41:41+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.UnauthorizedOperation,1,378
+2019-08-22 07:09:30+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.UnauthorizedOperation,1,378
+13041,linux,Out of Memory: Killed process 6144 (httpd).,0,271
+2019-04-29 12:12:24+00:00,aws,AWS dynamodb ListTables user=IAMUser status=OK,1,377
+2018-12-25 20:20:53+00:00,aws,AWS cloudtrail DescribeTrails user=IAMUser status=OK,1,377
+2020-01-23 12:29:45+00:00,aws,AWS events DescribeEventBus user=IAMUser status=OK,1,377
+2019-08-22 07:09:31+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.UnauthorizedOperation,1,378
+7719,linux,connection from <IP> (e182021189.adsl.alicedsl.de) at Mon Nov 14 20:48:05 2005,1,212
+10850,linux,Out of Memory: Killed process 28288 (httpd).,0,271
+6924,linux,Home page is http://smartmontools.sourceforge.net/,0,100
+17724,linux,Out of Memory: Killed process 28586 (httpd).,0,271
+20280,linux,"listening on IPv4 interface eth0:9, <IP>#53",0,194
+19719,linux,Out of Memory: Killed process 7685 (sendmail).,0,271
+1537,linux,connection from <IP> (dsl-Chn-static-<IP>.touchtelindia.net) at Sun Jul 3 10:05:25 2005,1,212
+2019-08-23 12:53:41+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2017-05-27 15:07:56+00:00,aws,AWS rds DescribeDBClusterSnapshots user=AssumedRole status=OK,0,377
+2017-05-27 06:15:23+00:00,aws,AWS s3 GetBucketPolicy user=AssumedRole status=OK,0,377
+3376,linux,session opened for user news by (uid=0),0,178
+2017-05-27 01:00:02+00:00,aws,AWS iam GetPolicyVersion user=AssumedRole status=OK,0,377
+2017-05-26 22:21:23+00:00,aws,AWS iam GetAccountSummary user=Root status=OK,0,376
+22920,linux,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=<IP> user=root,1,213
+8781,linux,Out of Memory: Killed process 15385 (httpd).,0,271
+9294,linux,Out of Memory: Killed process 22973 (httpd).,0,271
+2018-04-17 18:01:41+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.Unsupported,1,378
+22633,linux,connection from <IP> (216-19-205-44.getnet.net) at Thu Jan 26 16:30:12 2006,1,212
+2020-03-08 05:34:05+00:00,aws,AWS ec2 DescribeSnapshots user=IAMUser status=OK,1,377
+2018-07-30 11:13:34+00:00,aws,AWS s3 GetBucketAcl user=IAMUser status=AccessDenied,1,378
+2019-08-21 07:54:02+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.Unsupported,1,378
+18045,linux,Out of Memory: Killed process 32480 (httpd).,0,271
+2017-05-27 02:03:39+00:00,aws,AWS kms ListKeys user=AssumedRole status=OK,0,377
+13005,linux,[<02129a6c>] do_acct_process+<HEX>/<HEX>,0,310
+2019-08-22 09:41:50+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+14183,linux,Out of Memory: Killed process 27378 (httpd).,0,271
+2020-10-06 16:39:55+00:00,aws,AWS inspector ListAssessmentTemplates user=AssumedRole status=AccessDenied,0,379
+3571,linux,connection from <IP> () at Wed Aug 17 03:39:34 2005,1,212
+21539,linux,connection from <IP> () at Wed Jan 18 12:42:02 2006,1,212
+6101,linux,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=kulab-6-33.cpc.ku.ac.th user=amanda,1,213
+2017-05-27 00:59:53+00:00,aws,AWS iam GetPolicyVersion user=AssumedRole status=OK,0,377
+3832,linux,connection from <IP> () at Sat Aug 27 13:40:38 2005,1,212
+2017-02-13 03:06:36+00:00,aws,AWS iam GetPolicyVersion user=Root status=OK,0,376
+16841,linux,Out of Memory: Killed process 25207 (httpd).,0,271
+4818,linux,Uniform Multi-Platform E-IDE driver Revision: 7.00alpha2,0,90
+9605,linux,Out of Memory: Killed process 25092 (httpd).,0,271
+2017-05-26 22:39:04+00:00,aws,AWS iam GetPolicyVersion user=AssumedRole status=OK,0,377
+6374,linux,connection from <IP> (p213.54.172.95.tisdip.tiscali.de) at Fri Oct 14 07:40:25 2005,1,212
+8566,linux,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=pc180-233.nttu.edu.tw user=root,1,213
+2018-10-28 19:20:47+00:00,aws,AWS sts AssumeRole user=IAMUser status=AccessDenied,1,378
+2019-08-21 13:51:11+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2019-08-21 11:21:26+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+23320,linux,connection from <IP> () at Sun Feb 12 19:42:16 2006,1,212
+2019-08-21 11:24:11+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2019-08-22 05:35:45+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.UnauthorizedOperation,1,378
+11479,linux,Out of Memory: Killed process 30616 (httpd).,0,271
+9127,linux,Out of Memory: Killed process 22331 (httpd).,0,271
+2730,linux,Checking 'hlt' instruction... OK.,0,48
+1423,linux,session opened for user cyrus by (uid=0),0,178
+2019-08-22 07:47:56+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+12286,linux,[<0a8ddb99>] ext3_file_write+<HEX>/<HEX> [ext3],0,304
+22168,linux,ICH: IDE controller at PCI slot 0000:00:1f.1,0,93
+2017-09-17 15:11:12+00:00,aws,AWS s3 ListBuckets user=IAMUser status=OK,0,377
+11853,linux,Out of Memory: Killed process 630 (sendmail).,0,271
+2019-06-25 04:44:17+00:00,aws,AWS ec2 DescribeSnapshotAttribute user=IAMUser status=Client.InvalidSnapshot.NotFound,1,378
+7636,linux,check pass; user unknown,0,211
+2018-08-05 17:07:35+00:00,aws,AWS ec2 DescribeSnapshots user=AssumedRole status=OK,0,377
+2019-09-30 07:11:43+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+18926,linux,Out of Memory: Killed process 5032 (httpd).,0,271
+18594,linux,Out of Memory: Killed process 1961 (httpd).,0,271
+2020-07-05 17:17:49+00:00,aws,AWS redshift DescribeClusterDbRevisions user=IAMUser status=AccessDenied,1,378
+1902,linux,connection from <IP> () at Sun Jul 10 13:17:22 2005,1,212
+2019-09-20 17:08:29+00:00,aws,AWS ec2 DescribeSnapshots user=IAMUser status=OK,1,377
+2017-05-27 04:29:45+00:00,aws,AWS cloudtrail GetTrailStatus user=AssumedRole status=OK,0,377
+1986,linux,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=<IP> user=root,1,213
+2019-08-21 19:56:13+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.UnauthorizedOperation,1,378
+2019-08-22 17:47:07+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.UnauthorizedOperation,1,378
+22386,linux,No such internal service: services/stream - DISABLING,0,163
+2017-02-13 01:50:33+00:00,aws,AWS ec2 DescribeSnapshots user=Root status=OK,0,376
+18662,linux,Out of Memory: Killed process 2051 (httpd).,0,271
+6751,linux,removing device node '/udev/vcsa6',0,205
+565,linux,"listening on IPv4 interface eth0:16, <IP>#53",0,194
+12083,linux,[<021208bf>] sys_rt_sigaction+<HEX>/<HEX>,0,326
+2019-08-22 21:31:30+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Server.InsufficientInstanceCapacity,1,378
+2020-10-07 18:30:17+00:00,aws,AWS s3 GetBucketAcl user=IAMUser status=NoSuchBucket,1,378
+9062,linux,Out of Memory: Killed process 22135 (httpd).,0,271
+2019-08-22 11:09:20+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+18274,linux,Out of Memory: Killed process 1248 (httpd).,0,271
+2017-05-27 02:59:51+00:00,aws,AWS iam GetPolicyVersion user=AssumedRole status=OK,0,377
+15487,linux,Out of Memory: Killed process 5830 (httpd).,0,271
+11049,linux,[<021364a7>] handle_mm_fault+<HEX>/<HEX>,0,277
+2019-08-23 03:44:38+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2017-05-26 22:48:12+00:00,aws,AWS directconnect DescribeConnections user=AssumedRole status=OK,0,377
+2019-08-22 07:06:12+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2017-05-26 22:39:46+00:00,aws,AWS ec2 DescribeSecurityGroups user=AssumedRole status=OK,0,377
+16765,linux,Out of Memory: Killed process 25064 (httpd).,0,271
+2017-02-19 20:35:32+00:00,aws,AWS apigateway GetMethod user=Root status=OK,0,376
+7343,linux,connection from <IP> (dslb-084-057-172-016.pools.arcor-ip.net) at Sat Nov 5 06:44:20 2005,1,212
+2019-08-21 20:54:38+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2017-09-17 14:40:24+00:00,aws,AWS iam GetPolicyVersion user=Root status=OK,0,376
+5873,linux,check pass; user unknown,0,211
+2019-08-21 13:55:14+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2019-08-23 07:08:30+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.Unsupported,1,378
+2019-08-22 22:20:42+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2017-03-02 00:06:15+00:00,aws,AWS s3 ListBuckets user=Root status=OK,0,376
+23418,linux,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=wef.hebiace.edu.cn user=test,1,213
+3001,linux,ALERT exited abnormally with [1],0,209
+18422,linux,Out of Memory: Killed process 1474 (httpd).,0,271
+2020-10-04 04:13:29+00:00,aws,AWS ec2 SharedSnapshotVolumeCreated user=AWSAccount status=OK,0,377
+9469,linux,Out of Memory: Killed process 24768 (httpd).,0,271
+7853,linux,Out of Memory: Killed process 32413 (httpd).,0,271
+21708,linux,session closed for user cyrus,0,179
+2017-05-27 06:03:49+00:00,aws,AWS iam ListEntitiesForPolicy user=AssumedRole status=OK,0,377
+2019-08-23 01:37:21+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+7412,linux,connection from <IP> (ASte-Genev-Bois-151-1-2-139.w82-121.abo.wanadoo.fr) at Mon Nov 7 07:54:25 2005,1,212
+18674,linux,Out of Memory: Killed process 2065 (httpd).,0,271
+315,linux,session opened for user news by (uid=0),0,178
+8953,linux,restart.,0,1
+2019-08-22 11:05:10+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2017-05-27 06:00:44+00:00,aws,AWS ec2 DescribeSecurityGroups user=AssumedRole status=OK,0,377
+7123,linux,creating device node '/udev/vcs7',0,172
+14074,linux,Out of Memory: Killed process 20264 (python).,0,271
+6018,linux,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=coldea.teleson.ro user=guest,1,213
+2019-08-21 08:23:55+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.Unsupported,1,378
+2017-05-26 23:00:25+00:00,aws,AWS s3 GetBucketTagging user=AssumedRole status=NoSuchTagSet,0,379
+21251,linux,session closed for user cyrus,0,179
+20156,linux,usbcore: registered new driver hiddev,0,56
+18366,linux,Out of Memory: Killed process 1405 (httpd).,0,271
+11381,linux,Out of Memory: Killed process 29816 (httpd).,0,271
+2017-09-17 14:59:53+00:00,aws,AWS iam DeleteAccessKey user=IAMUser status=OK,0,377
+6677,linux,check pass; user unknown,0,211
+2017-05-26 22:47:00+00:00,aws,AWS ec2 DescribeNetworkAcls user=AssumedRole status=OK,0,377
+12377,linux,[<0214328d>] __getblk+<HEX>/<HEX>,0,291
+7625,linux,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=<IP> user=root,1,213
+13254,linux,Out of Memory: Killed process 8975 (ld-linux.so.2).,0,271
+2020-07-28 05:43:56+00:00,aws,AWS redshift DescribeClusters user=IAMUser status=OK,1,377
+2017-05-27 15:14:41+00:00,aws,AWS cloudtrail GetTrailStatus user=AssumedRole status=OK,0,377
+2017-05-16 23:47:59+00:00,aws,AWS s3 GetBucketRequestPayment user=IAMUser status=OK,0,377
+2018-01-18 20:33:39+00:00,aws,AWS ec2 DescribeSubnets user=IAMUser status=OK,1,377
+10714,linux,Out of Memory: Killed process 28105 (httpd).,0,271
+2017-09-15 18:30:13+00:00,aws,AWS apigateway GetStages user=IAMUser status=OK,1,377
+2017-02-19 23:27:42+00:00,aws,AWS apigateway GetAuthorizers user=Root status=OK,0,376
+10164,linux,Out of Memory: Killed process 26180 (httpd).,0,271
+11462,linux,Out of Memory: Killed process 30466 (httpd).,0,271
+14019,linux,Out of Memory: Killed process 19500 (python).,0,271
+2019-08-22 10:06:55+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2017-05-27 03:04:07+00:00,aws,AWS iam ListEntitiesForPolicy user=AssumedRole status=OK,0,377
+21420,linux,check pass; user unknown,0,211
+2017-05-27 06:05:00+00:00,aws,AWS iam ListAttachedUserPolicies user=AssumedRole status=OK,0,377
+2017-02-19 23:56:00+00:00,aws,AWS apigateway GetRestApis user=Root status=OK,0,376
+12513,linux,Out of Memory: Killed process 3242 (httpd).,0,271
+12002,linux,[<0213f423>] put_user_size+<HEX>/<HEX>,0,319
+13923,linux,Out of Memory: Killed process 17913 (python).,0,271
+3830,linux,connection from <IP> () at Sat Aug 27 13:40:38 2005,1,212
+2020-05-25 14:38:50+00:00,aws,AWS iam GetPolicyVersion user=IAMUser status=OK,1,377
+2019-08-21 10:44:13+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Server.InsufficientInstanceCapacity,1,378
+2019-08-22 19:09:20+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Server.InsufficientInstanceCapacity,1,378
+12354,linux,[<0212c71b>] filemap_nopage+<HEX>/<HEX>,0,284
+2019-08-21 11:00:35+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.Unsupported,1,378
+10596,linux,Out of Memory: Killed process 27664 (httpd).,0,271
+4832,linux,usbcore: registered new driver hiddev,0,56
+16234,linux,Out of Memory: Killed process 18053 (httpd).,0,271
+14994,linux,Out of Memory: Killed process 446 (httpd).,0,271
+2019-08-22 19:40:28+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+6917,linux,"Serial: 8250/16550 driver $Revision: 1.90 $ 8 ports, IRQ sharing enabled",0,88
+12860,linux,Out of Memory: Killed process 5638 (httpd).,0,271
+21042,linux,connection from <IP> (200-215-8-33.fnsce303.ipd.brasiltelecom.net.br) at Wed Jan 11 09:06:57 2006,1,212
+2175,linux,connection from <IP> (aml-sfh-3310b.adsl.wanadoo.nl) at Sun Jul 17 06:14:36 2005,1,212
+5855,linux,session closed for user news,0,179
+2020-09-20 03:14:02+00:00,aws,AWS s3 PutBucketWebsite user=AWSAccount status=InvalidArgument,0,380
+2017-05-26 22:59:57+00:00,aws,AWS iam GetPolicyVersion user=AssumedRole status=OK,0,377
+2017-05-27 01:59:50+00:00,aws,AWS iam GetPolicyVersion user=AssumedRole status=OK,0,377
+2017-05-27 00:04:24+00:00,aws,AWS ec2 DescribeDhcpOptions user=AssumedRole status=OK,0,377
+23264,linux,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=<IP> user=root,1,213
+2018-07-12 14:52:29+00:00,aws,AWS s3 GetBucketAcl user=IAMUser status=OK,1,377
+2017-05-27 00:30:28+00:00,aws,AWS s3 GetBucketWebsite user=AssumedRole status=OK,0,377
+2019-10-01 19:10:38+00:00,aws,AWS cloudformation ListStacks user=IAMUser status=AccessDenied,1,378
+2017-05-27 06:29:46+00:00,aws,AWS cloudtrail DescribeTrails user=AssumedRole status=OK,0,377
+2019-08-21 13:06:57+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+8345,linux,Out of Memory: Killed process 11316 (httpd).,0,271
+12105,linux,[<02115617>] recalc_task_prio+<HEX>/<HEX>,0,322
+4035,linux,session closed for user root,0,179
+2019-08-23 20:27:05+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.UnauthorizedOperation,1,378
+2019-08-21 16:47:51+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+4245,linux,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=<IP> user=root,1,213
+17847,linux,Out of Memory: Killed process 30316 (python).,0,271
+4580,linux,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=<IP> user=nobody,1,213
+13619,linux,Out of Memory: Killed process 12210 (python).,0,271
+2017-02-19 23:27:06+00:00,aws,AWS apigateway GetAuthorizers user=Root status=OK,0,376
+2017-05-27 02:07:26+00:00,aws,AWS iam ListRoles user=AssumedRole status=OK,0,377
+2019-08-24 00:28:45+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+9977,linux,Out of Memory: Killed process 25914 (httpd).,0,271
+6017,linux,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=coldea.teleson.ro user=guest,1,213
+2019-08-21 14:24:16+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.UnauthorizedOperation,1,378
+2020-09-13 02:00:19+00:00,aws,AWS s3 PutBucketAcl user=AWSAccount status=AccessDenied,0,380
+15335,linux,Out of Memory: Killed process 4052 (httpd).,0,271
+9713,linux,Out of Memory: Killed process 25371 (httpd).,0,271
+2019-08-22 07:45:35+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+17578,linux,Out of Memory: Killed process 27690 (httpd).,0,271
+8225,linux,check pass; user unknown,0,211
+2019-08-22 04:28:58+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+1176,linux,connection from <IP> () at Sat Jun 25 09:20:24 2005,1,212
+2017-05-26 22:46:30+00:00,aws,AWS ec2 DescribeVpcEndpoints user=AssumedRole status=OK,0,377
+2019-08-23 04:16:31+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2017-02-20 01:29:08+00:00,aws,AWS iam ListGroups user=Root status=OK,0,376
+7295,linux,connection from <IP> (dslb-084-057-172-016.pools.arcor-ip.net) at Sat Nov 5 06:43:14 2005,1,212
+2020-10-06 16:39:41+00:00,aws,AWS organizations ListAccounts user=AssumedRole status=AccessDenied,0,379
+8571,linux,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=pc180-233.nttu.edu.tw user=root,1,213
+2017-05-26 22:48:05+00:00,aws,AWS s3 GetBucketLocation user=AssumedRole status=OK,0,377
+2017-05-26 23:06:43+00:00,aws,AWS ec2 DescribeInternetGateways user=AssumedRole status=OK,0,377
+20035,linux,1+0 records in,0,250
+2017-05-27 02:04:05+00:00,aws,AWS iam ListEntitiesForPolicy user=AssumedRole status=OK,0,377
+2019-08-22 19:38:26+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.Unsupported,1,378
+2019-08-22 19:14:59+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2117,linux,session opened for user cyrus by (uid=0),0,178
+2019-08-21 20:29:52+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.Unsupported,1,378
+6893,linux,sdpd startup succeeded,0,85
+2017-02-19 21:01:21+00:00,aws,AWS apigateway GetStages user=Root status=OK,0,376
+2018-08-05 17:07:32+00:00,aws,AWS ec2 DescribeFlowLogs user=AssumedRole status=OK,0,377
+2019-08-22 22:34:59+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2017-05-27 02:07:30+00:00,aws,AWS ec2 DescribeVpcEndpoints user=AssumedRole status=OK,0,377
+2018-11-03 19:11:10+00:00,aws,AWS sts AssumeRole user=AWSService status=OK,1,377
+7593,linux,check pass; user unknown,0,211
+20583,linux,ttloop: peer died: Invalid or incomplete multibyte or wide character,0,225
+2019-08-23 14:48:11+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.InstanceLimitExceeded,1,378
+2018-04-16 11:59:45+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.UnauthorizedOperation,1,378
+2017-02-19 20:38:15+00:00,aws,AWS lambda GetPolicy202224v2 user=Root status=OK,0,376
+18921,linux,Out of Memory: Killed process 5027 (httpd).,0,271
+2018-12-11 08:16:41+00:00,aws,AWS redshift DescribeClusterSecurityGroups user=IAMUser status=OK,1,377
+2019-08-22 22:47:51+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2017-05-29 16:35:44+00:00,aws,AWS s3 GetBucketLifecycle user=AssumedRole status=NoSuchLifecycleConfiguration,0,379
+11711,linux,[<02114408>] do_page_fault+<HEX>/<HEX>,0,278
+885,linux,check pass; user unknown,0,211
+2019-08-21 20:19:34+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2019-08-22 11:45:35+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+23463,linux,connection from <IP> () at Fri Feb 17 15:13:33 2006,1,212
+4551,linux,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=dpc6682015008.direcpc.com user=root,1,213
+17458,linux,Out of Memory: Killed process 26807 (sendmail).,0,271
+2017-05-30 00:35:45+00:00,aws,AWS s3 GetBucketCors user=AssumedRole status=NoSuchCORSConfiguration,0,379
+2019-08-21 07:51:10+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2017-05-27 04:08:38+00:00,aws,AWS rds DescribeDBSubnetGroups user=AssumedRole status=OK,0,377
+5529,linux,"Version 3.0.2 (APM BIOS 1.2, Linux driver 1.16ac)",0,94
+2019-08-22 21:04:27+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.UnauthorizedOperation,1,378
+2017-10-21 20:28:53+00:00,aws,AWS s3 ListBuckets user=IAMUser status=OK,1,377
+6203,linux,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=<IP> user=test,1,213
+23389,linux,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=<IP> user=root,1,213
+17418,linux,Out of Memory: Killed process 26979 (httpd).,0,271
+19296,linux,Out of Memory: Killed process 6115 (httpd).,0,271
+17970,linux,Out of Memory: Killed process 32351 (httpd).,0,271
+2017-05-27 01:04:02+00:00,aws,AWS iam ListEntitiesForPolicy user=AssumedRole status=OK,0,377
+2017-05-27 00:59:54+00:00,aws,AWS iam GetPolicyVersion user=AssumedRole status=OK,0,377
+2017-05-27 00:03:49+00:00,aws,AWS iam ListEntitiesForPolicy user=AssumedRole status=OK,0,377
+7801,linux,Out of Memory: Killed process 30574 (httpd).,0,271
+2970,linux,creating device node '/udev/vcs7',0,172
+5116,linux,connection from <IP> (pc3.digi-aube-unet.ocn.ne.jp) at Thu Sep 22 19:26:30 2005,1,212
+3793,linux,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=<IP> user=root,1,213
+11750,linux,[<0215242b>] dput+<HEX>/<HEX>,0,281
+2019-08-21 12:58:11+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.Unsupported,1,378
+13207,linux,Out of Memory: Killed process 6948 (httpd).,0,271
+6414,linux,check pass; user unknown,0,211
+3805,linux,ALERT exited abnormally with [1],0,209
+22096,linux,mapped 4G/4G trampoline to ffff3000.,0,20
+2017-02-26 19:48:47+00:00,aws,AWS s3 GetBucketLocation user=Root status=OK,0,376
+2017-05-26 23:06:53+00:00,aws,AWS ec2 DescribeVpcs user=AssumedRole status=OK,0,377
+2020-06-09 23:31:20+00:00,aws,AWS iam ListUserPolicies user=IAMUser status=OK,1,377
+2017-05-27 00:29:54+00:00,aws,AWS cloudtrail GetTrailStatus user=AssumedRole status=OK,0,377
+2019-08-22 08:12:28+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.UnauthorizedOperation,1,378
+9206,linux,Out of Memory: Killed process 22613 (httpd).,0,271
+22216,linux,"security: 5 users, 7 roles, 1244 types, 1 bools",0,349
+2019-08-23 06:56:34+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2019-08-22 22:44:23+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+10821,linux,Out of Memory: Killed process 28254 (httpd).,0,271
+2017-05-27 04:00:03+00:00,aws,AWS iam GetPolicyVersion user=AssumedRole status=OK,0,377
+12404,linux,Out of Memory: Killed process 2376 (httpd).,0,271
+2017-05-26 22:27:27+00:00,aws,AWS ec2 DescribeInstances user=AssumedRole status=OK,0,377
+18925,linux,Out of Memory: Killed process 5031 (httpd).,0,271
+2020-06-10 23:36:32+00:00,aws,AWS dms DescribeReplicationInstances user=AssumedRole status=AccessDenied,0,379
+9846,linux,Out of Memory: Killed process 25640 (httpd).,0,271
+19166,linux,Out of Memory: Killed process 5901 (httpd).,0,271
+2020-03-05 09:52:05+00:00,aws,AWS ec2 DescribeSnapshots user=IAMUser status=OK,1,377
+2017-02-12 23:25:04+00:00,aws,AWS ec2 DescribeHosts user=Root status=OK,0,376
+2019-08-11 19:38:44+00:00,aws,AWS sts GetCallerIdentity user=IAMUser status=OK,1,377
+5712,linux,creating device node '/udev/vcsa2',0,172
+6479,linux,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=<IP> user=root,1,213
+2017-05-26 23:45:25+00:00,aws,AWS s3 GetBucketLifecycle user=AssumedRole status=NoSuchLifecycleConfiguration,0,379
+3244,linux,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=<IP> user=root,1,213
+2019-08-24 00:28:36+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+15815,linux,Out of Memory: Killed process 7537 (httpd).,0,271
+10928,linux,Out of Memory: Killed process 28703 (httpd).,0,271
+4570,linux,connection from <IP> () at Tue Sep 13 11:02:04 2005,1,212
+5755,linux,creating device node '/udev/vcsa2',0,172
+148,linux,Freeing unused kernel memory: 144k freed,0,134
+10021,linux,Out of Memory: Killed process 25991 (httpd).,0,271
+2017-02-26 18:27:58+00:00,aws,AWS s3 GetBucketCors user=Root status=NoSuchCORSConfiguration,0,376
+2019-10-01 19:18:03+00:00,aws,AWS ec2 DescribeInstanceAttribute user=IAMUser status=OK,1,377
+20945,linux,connection from <IP> () at Mon Jan 9 23:44:50 2006,1,212
+5955,linux,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=host123-105.pool8288.interbusiness.it user=root,1,213
+2019-08-21 20:44:23+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Server.InsufficientInstanceCapacity,1,378
+2019-08-15 19:31:35+00:00,aws,AWS sts GetCallerIdentity user=IAMUser status=OK,1,377
+13014,linux,Out of Memory: Killed process 5669 (httpd).,0,271
+8410,linux,Out of Memory: Killed process 11906 (httpd).,0,271
+2019-08-23 09:27:00+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.UnauthorizedOperation,1,378
+2019-08-22 10:59:21+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+9166,linux,Out of Memory: Killed process 22567 (httpd).,0,271
+2019-08-21 15:35:49+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2019-06-14 09:43:42+00:00,aws,AWS ec2 DescribeSnapshots user=IAMUser status=OK,1,377
+2019-08-21 17:29:36+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2017-05-27 15:05:06+00:00,aws,AWS rds DescribeDBClusters user=AssumedRole status=OK,0,377
+1683,linux,session opened for user test by (uid=509),0,178
+15254,linux,[<02114408>] do_page_fault+<HEX>/<HEX>,0,278
+16928,linux,Out of Memory: Killed process 25444 (httpd).,0,271
+2019-08-22 16:51:47+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+13042,linux,Out of Memory: Killed process 6157 (httpd).,0,271
+2020-03-30 03:37:51+00:00,aws,AWS s3 GetBucketAcl user=IAMUser status=NoSuchBucket,1,378
+2019-08-21 10:37:53+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.Unsupported,1,378
+23013,linux,User unknown timed out after 900 seconds at Mon Feb 6 12:24:00 2006,0,216
+8583,linux,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=pc180-233.nttu.edu.tw user=root,1,213
+2017-05-27 00:09:05+00:00,aws,AWS directconnect DescribeConnections user=AssumedRole status=OK,0,377
+23404,linux,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=xdsl-81-173-145-209.netcologne.de user=test,1,213
+2017-05-27 04:06:16+00:00,aws,AWS ec2 DescribeVpcPeeringConnections user=AssumedRole status=OK,0,377
+2019-08-23 09:24:00+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2017-02-26 22:45:49+00:00,aws,AWS iam ListAccountAliases user=Root status=OK,0,376
+9124,linux,Out of Memory: Killed process 22328 (httpd).,0,271
+13459,linux,Out of Memory: Killed process 11581 (python).,0,271
+2020-08-27 05:08:25+00:00,aws,AWS s3 ListBuckets user=IAMUser status=OK,1,377
+16383,linux,Out of Memory: Killed process 21556 (httpd).,0,271
+2019-08-23 01:17:55+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.UnauthorizedOperation,1,378
+2019-08-22 22:01:22+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2019-08-22 17:07:08+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.Unsupported,1,378
+23106,linux,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=adsl-68-120-97-218.dsl.sntc01.sbcglobal.net user=test,1,213
+2017-05-26 23:15:26+00:00,aws,AWS s3 GetBucketCors user=AssumedRole status=NoSuchCORSConfiguration,0,379
+2019-08-21 19:14:17+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2020-10-03 16:42:11+00:00,aws,AWS ec2 DescribeSnapshots user=IAMUser status=OK,1,377
+2017-05-27 04:30:24+00:00,aws,AWS s3 GetBucketPolicy user=AssumedRole status=OK,0,377
+2019-08-22 20:41:52+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.UnauthorizedOperation,1,378
+2019-08-21 18:10:46+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+16913,linux,Out of Memory: Killed process 25378 (python).,0,271
+2020-06-10 23:36:32+00:00,aws,AWS lightsail GetRelationalDatabaseBlueprints user=AssumedRole status=AccessDenied,0,379
+2019-08-22 02:31:03+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.UnauthorizedOperation,1,378
+17600,linux,Out of Memory: Killed process 27702 (python).,0,271
+2019-08-22 08:48:16+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+6851,linux,Console: colour VGA+ 80x25,0,27
+12991,linux,[<02158800>] __mark_inode_dirty+<HEX>/<HEX>,0,298
+2019-08-22 22:43:30+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.UnauthorizedOperation,1,378
+2019-05-23 09:42:40+00:00,aws,AWS logs DescribeLogStreams user=IAMUser status=OK,1,377
+17103,linux,Out of Memory: Killed process 25962 (httpd).,0,271
+10610,linux,Out of Memory: Killed process 27688 (httpd).,0,271
+2017-02-27 00:09:45+00:00,aws,AWS apigateway GetDocumentationParts user=Root status=OK,0,376
+2019-08-23 13:04:18+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Server.InsufficientInstanceCapacity,1,378
+2017-05-27 02:30:17+00:00,aws,AWS s3 GetBucketLocation user=AssumedRole status=OK,0,377
+2019-08-22 20:18:02+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+19538,linux,Out of Memory: Killed process 7424 (httpd).,0,271
+9562,linux,Out of Memory: Killed process 24847 (mysqld).,0,271
+22653,linux,connection from <IP> (216-19-205-44.getnet.net) at Thu Jan 26 16:30:15 2006,1,212
+12956,linux,Out of Memory: Killed process 5659 (httpd).,0,271
+2019-07-07 01:29:07+00:00,aws,AWS sts AssumeRole user=AWSService status=OK,1,377
+19771,linux,Out of Memory: Killed process 8926 (python).,0,271
+20083,linux,Capability LSM initialized,0,36
+2020-06-09 22:52:58+00:00,aws,AWS elasticfilesystem DescribeFileSystems user=IAMUser status=OK,1,377
+6690,linux,connect from 88-213-181-81-cable.canals.ro,0,262
+2019-11-17 08:00:04+00:00,aws,AWS iam ListPolicies user=IAMUser status=OK,1,377
+2018-10-29 01:06:03+00:00,aws,AWS apigateway GetStages user=IAMUser status=OK,1,377
+14493,linux,Out of Memory: Killed process 31666 (httpd).,0,271
+2019-06-28 22:34:34+00:00,aws,AWS s3 GetBucketLifecycle user=IAMUser status=AccessDenied,1,378
+2017-05-27 06:00:03+00:00,aws,AWS iam GetPolicyVersion user=AssumedRole status=OK,0,377
+2017-05-26 18:27:03+00:00,aws,AWS rds DescribeDBClusters user=AssumedRole status=OK,0,377
+8376,linux,Out of Memory: Killed process 11716 (httpd).,0,271
+2018-08-05 17:00:50+00:00,aws,AWS iam GetUser user=AssumedRole status=NoSuchEntityException,0,379
+2019-08-21 20:04:13+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2017-05-26 23:45:27+00:00,aws,AWS s3 GetBucketReplication user=AssumedRole status=ReplicationConfigurationNotFoundError,0,379
+2017-05-27 15:00:20+00:00,aws,AWS iam GetPolicyVersion user=AssumedRole status=OK,0,377
+2019-08-22 11:21:37+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2019-08-22 02:59:47+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2017-05-27 03:44:57+00:00,aws,AWS cloudtrail GetTrailStatus user=AssumedRole status=OK,0,377
+2020-04-12 00:13:26+00:00,aws,AWS sts AssumeRole user=AWSService status=OK,1,377
+4414,linux,connection from <IP> (mail2.systemsevolution.com) at Wed Sep 7 04:23:29 2005,1,212
+5122,linux,connection from <IP> (l03m-212-194-100-8.d4.club-internet.fr) at Thu Sep 22 22:41:30 2005,1,212
+11098,linux,Out of Memory: Killed process 29157 (httpd).,0,271
+16511,linux,Out of Memory: Killed process 22304 (httpd).,0,271
+2019-08-22 13:29:43+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+4247,linux,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=<IP> user=root,1,213
+2019-06-06 09:43:37+00:00,aws,AWS ec2 DescribeSnapshots user=IAMUser status=OK,1,377
+7479,linux,connection from <IP> (p549A6259.dip.t-dialin.net) at Tue Nov 8 10:56:36 2005,1,212
+15032,linux,Out of Memory: Killed process 2031 (httpd).,0,271
+2020-02-25 16:17:54+00:00,aws,AWS sts GetCallerIdentity user=IAMUser status=OK,1,377
+6649,linux,connection from <IP> (p5785FD9E.dip0.t-ipconnect.de) at Fri Oct 21 09:52:26 2005,1,212
+14841,linux,Out of Memory: Killed process 32710 (httpd).,0,271
+2017-05-27 03:08:57+00:00,aws,AWS directconnect DescribeConnections user=AssumedRole status=OK,0,377
+2020-06-09 22:47:15+00:00,aws,AWS ec2 DescribeInstances user=AssumedRole status=Client.UnauthorizedOperation,0,379
+5343,linux,sendmail shutdown failed,0,234
+15579,linux,Out of Memory: Killed process 6005 (httpd).,0,271
+2019-08-23 02:23:44+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+4422,linux,connection from <IP> (mail2.systemsevolution.com) at Wed Sep 7 04:23:29 2005,1,212
+8189,linux,connection from <IP> (bdsl.<IP>.gte.net) at Fri Nov 18 09:13:22 2005,1,212
+2019-08-22 10:37:42+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2019-08-23 04:41:38+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.UnauthorizedOperation,1,378
+21570,linux,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=<IP> user=root,1,213
+20098,linux,PCI: Using configuration type 1,0,52
+4673,linux,connection from <IP> () at Fri Sep 16 01:14:06 2005,1,212
+18961,linux,Out of Memory: Killed process 5352 (httpd).,0,271
+2017-05-27 06:03:50+00:00,aws,AWS iam ListEntitiesForPolicy user=AssumedRole status=OK,0,377
+12682,linux,[<02119ccc>] do_exit+<HEX>/<HEX>,0,312
+6114,linux,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=<IP> user=root,1,213
+12515,linux,Out of Memory: Killed process 2932 (sendmail).,0,271
+2017-05-27 04:45:16+00:00,aws,AWS s3 GetBucketNotification user=AssumedRole status=OK,0,377
+2017-05-27 02:00:18+00:00,aws,AWS s3 GetBucketLocation user=AssumedRole status=OK,0,377
+1912,linux,connection from <IP> () at Sun Jul 10 13:17:22 2005,1,212
+2019-08-21 11:57:17+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2019-08-21 14:59:25+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2020-09-10 13:49:38+00:00,aws,AWS s3 GetBucketWebsite user=AWSAccount status=AccessDenied,0,380
+12458,linux,Out of Memory: Killed process 2940 (httpd).,0,271
+2017-05-27 15:02:25+00:00,aws,AWS ec2 DescribeNatGateways user=AssumedRole status=OK,0,377
+2019-08-23 09:53:04+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.Unsupported,1,378
+20223,linux,Bluetooth: HCI device and connection manager initialized,0,158
+6076,linux,connection from <IP> () at Sat Oct 8 22:31:30 2005,1,212
+2019-08-23 13:40:11+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2017-05-27 00:02:31+00:00,aws,AWS ec2 DescribeSubnets user=AssumedRole status=OK,0,377
+2017-05-27 06:30:18+00:00,aws,AWS s3 GetBucketLocation user=AssumedRole status=OK,0,377
+2018-08-05 17:04:23+00:00,aws,AWS ec2 DescribeVpcPeeringConnections user=AssumedRole status=OK,0,377
+16400,linux,Out of Memory: Killed process 21696 (httpd).,0,271
+2019-08-22 14:51:21+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+11066,linux,Out of Memory: Killed process 29116 (httpd).,0,271
+2017-05-27 03:00:20+00:00,aws,AWS s3 GetBucketTagging user=AssumedRole status=NoSuchTagSet,0,379
+12342,linux,[<0212ebf3>] __alloc_pages+<HEX>/<HEX>,0,273
+168,linux,parport0: irq 7 detected,0,149
+20959,linux,connection from <IP> (p54B80A53.dip0.t-ipconnect.de) at Tue Jan 10 02:01:02 2006,1,212
+7452,linux,connection from <IP> () at Mon Nov 7 15:26:39 2005,1,212
+2019-08-22 21:31:19+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.Unsupported,1,378
+2017-05-27 04:03:42+00:00,aws,AWS kms ListKeys user=AssumedRole status=OK,0,377
+2020-09-22 02:00:13+00:00,aws,AWS s3 GetBucketTagging user=AWSAccount status=AccessDenied,0,380
+2017-05-26 23:02:21+00:00,aws,AWS ec2 DescribeFlowLogs user=AssumedRole status=OK,0,377
+2017-05-29 16:35:41+00:00,aws,AWS ec2 DescribeNetworkInterfaces user=AssumedRole status=OK,0,377
+2019-08-21 17:32:11+00:00,aws,AWS ec2 RunInstances user=IAMUser status=Client.RequestLimitExceeded,1,378
+2017-05-24 17:20:55+00:00,aws,AWS autoscaling DescribeAccountLimits user=Root status=OK,0,376
+22799,linux,connection from <IP> () at Tue Jan 31 14:44:36 2006,1,212
+6233,linux,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211-232-147-37.nexg.net user=root,1,213
+2017-05-27 02:59:48+00:00,aws,AWS iam GetPolicyVersion user=AssumedRole status=OK,0,377
