@@ -1,0 +1,19 @@
+{
+  "window": 10,
+  "step": 5,
+  "vocab_size": 1647,
+  "unknown_id": 0,
+  "sources": {
+    "0": "linux",
+    "1": "aws"
+  },
+  "class_weights": {
+    "0": 0.927,
+    "1": 1.085
+  },
+  "sizes": {
+    "train": 6558,
+    "val": 1371,
+    "test": 1586
+  }
+}
