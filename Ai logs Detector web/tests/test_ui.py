@@ -6,8 +6,28 @@ import unittest
 
 from streamlit.testing.v1 import AppTest
 
+from config import MODEL_MODE
+from models.predictor import get_available_models
+
 
 class TestStreamlitAppPages(unittest.TestCase):
+    def test_application_initializes_from_configured_mode(self) -> None:
+        at = AppTest.from_file("app.py", default_timeout=20)
+        at.run()
+        self.assertFalse(at.exception)
+        self.assertEqual(at.session_state["model_mode"], MODEL_MODE)
+        self.assertEqual(at.session_state["selected_model"], get_available_models(MODEL_MODE)[0])
+        if MODEL_MODE == "real":
+            self.assertIsNone(at.session_state["latest_batch"])
+
+    def test_real_model_selection_has_no_success_verification_box(self) -> None:
+        at = AppTest.from_file("app.py", default_timeout=20)
+        at.run()
+        at.sidebar.button(key="nav_Log Analysis").click().run()
+        self.assertFalse(at.exception)
+        self.assertEqual(at.selectbox(key="log_analysis_model_select").label, "Select Detection Model")
+        self.assertEqual(len(at.success), 0)
+
     def test_all_six_pages_render_without_exception(self) -> None:
         at = AppTest.from_file("app.py", default_timeout=20)
         at.run()
@@ -28,6 +48,9 @@ class TestStreamlitAppPages(unittest.TestCase):
     def test_load_sample_and_run_all_demo_models_and_filter_results(self) -> None:
         at = AppTest.from_file("app.py", default_timeout=20)
         at.run()
+        at.sidebar.button(key="nav_Settings").click().run()
+        at.radio[0].set_value("demo").run()
+        self.assertEqual(at.session_state["model_mode"], "demo")
 
         for model_name in ["Demo LSTM", "Demo BiLSTM", "Demo LSTM Autoencoder"]:
             at.sidebar.button(key="nav_Log Analysis").click().run()
@@ -47,7 +70,7 @@ class TestStreamlitAppPages(unittest.TestCase):
         at.sidebar.button(key="nav_Anomaly Details").click().run()
         self.assertFalse(at.exception)
 
-    def test_settings_real_mode_toggle_shows_missing_artifacts_safely(self) -> None:
+    def test_settings_real_mode_toggle_reports_installed_artifacts(self) -> None:
         at = AppTest.from_file("app.py", default_timeout=20)
         at.run()
         at.sidebar.button(key="nav_Settings").click().run()
@@ -56,7 +79,9 @@ class TestStreamlitAppPages(unittest.TestCase):
         at.radio[0].set_value("real").run()
         self.assertFalse(at.exception)
         self.assertEqual(at.session_state["model_mode"], "real")
-        self.assertTrue(len(at.warning) >= 1)
+        self.assertEqual(len(at.warning), 0)
+        at.sidebar.button(key="nav_Model Performance").click().run()
+        self.assertFalse(at.exception)
 
 
 if __name__ == "__main__":

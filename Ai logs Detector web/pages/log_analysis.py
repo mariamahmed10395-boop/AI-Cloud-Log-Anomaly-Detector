@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List
 
@@ -14,12 +15,14 @@ from aws.cloudwatch import (
     fetch_log_events,
     list_log_groups,
 )
-from config import AWS_REGIONS, MAX_UPLOAD_SIZE_MB, SUPPORTED_UPLOAD_EXTENSIONS
+from config import AWS_REGIONS, MAX_UPLOAD_SIZE_MB, MODEL_MODE, SUPPORTED_UPLOAD_EXTENSIONS
 from models.predictor import get_available_models, run_detection_pipeline
 from models.real_models import RealModelIntegrationError, check_real_model_artifacts
 from preprocessing.processor import parse_uploaded_file
 from utils.helpers import format_bytes, generate_sample_demo_logs, render_page_header
 from utils.session_manager import navigate_to, record_analysis_result
+
+logger = logging.getLogger(__name__)
 
 
 @st.cache_data(ttl=120, show_spinner=False)
@@ -40,7 +43,7 @@ def _cached_list_log_groups(region_name: str, prefix: str) -> tuple[bool, List[D
 
 def _execute_and_store_analysis(raw_records: List[Dict[str, Any]], source_name: str, selected_model: str) -> None:
     """Run the shared preprocessing + prediction pipeline and store results in session state."""
-    mode = st.session_state.get("model_mode", "demo")
+    mode = st.session_state.get("model_mode", MODEL_MODE)
     try:
         with st.spinner(f"Running shared preprocessing pipeline & {selected_model}..."):
             batch = run_detection_pipeline(
@@ -65,8 +68,10 @@ def _execute_and_store_analysis(raw_records: List[Dict[str, Any]], source_name: 
                 navigate_to("Overview")
                 st.rerun()
     except RealModelIntegrationError as exc:
+        logger.exception("Real model analysis failed for %s", selected_model)
         st.error(f"Real Model Error: {exc}")
     except Exception as exc:
+        logger.exception("Analysis failed for %s", selected_model)
         st.error(f"Analysis failed: {exc}")
 
 
@@ -336,7 +341,7 @@ def render() -> None:
         "Ingest Linux or AWS CloudWatch logs via file upload or live Boto3 CloudWatch APIs.",
     )
 
-    mode = st.session_state.get("model_mode", "demo")
+    mode = st.session_state.get("model_mode", MODEL_MODE)
     available_models = get_available_models(mode)
     current_idx = (
         available_models.index(st.session_state["selected_model"])
@@ -344,8 +349,8 @@ def render() -> None:
         else 0
     )
 
-    col_m1, col_m2 = st.columns([1.4, 2.0])
-    with col_m1:
+    _, center_col, _ = st.columns([1, 2, 1])
+    with center_col:
         selected_model = st.selectbox(
             "Select Detection Model",
             available_models,
@@ -353,21 +358,19 @@ def render() -> None:
             key="log_analysis_model_select",
         )
         st.session_state["selected_model"] = selected_model
-    with col_m2:
-        if mode == "demo":
-            st.info(
-                f"Running in **Demo Mode** with **{selected_model}** (deterministic rule-based simulation). "
-                "Both upload and AWS inputs share the exact same preprocessing pipeline."
+
+    if mode == "demo":
+        st.info(
+            f"Running in **Demo Mode** with **{selected_model}** (deterministic rule-based simulation). "
+            "Both upload and AWS inputs share the exact same preprocessing pipeline."
+        )
+    else:
+        artifact_status = check_real_model_artifacts(selected_model)
+        if not artifact_status["ready"]:
+            st.error(
+                f"Missing artifacts for **{selected_model}**: {', '.join(artifact_status['missing_required'])}. "
+                "Add trained files to `model_artifacts/` (see MODEL_INTEGRATION.md)."
             )
-        else:
-            artifact_status = check_real_model_artifacts(selected_model)
-            if artifact_status["ready"]:
-                st.success(f"Real model artifacts verified for **{selected_model}**.")
-            else:
-                st.error(
-                    f"Missing artifacts for **{selected_model}**: {', '.join(artifact_status['missing_required'])}. "
-                    "Add trained files to `model_artifacts/` (see MODEL_INTEGRATION.md)."
-                )
 
     tab_manual, tab_aws = st.tabs(["📁 Manual Log Upload (CSV / JSON / TXT)", "☁️ AWS CloudWatch Integration"])
     with tab_manual:

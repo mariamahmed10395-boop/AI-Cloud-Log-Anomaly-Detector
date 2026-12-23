@@ -6,6 +6,7 @@ import html
 
 import streamlit as st
 
+from config import MODEL_MODE
 from utils.helpers import render_kpi_card, render_page_header
 from utils.session_manager import get_active_batch, navigate_to
 from utils.visualization import (
@@ -24,7 +25,7 @@ def render() -> None:
     )
 
     batch = get_active_batch()
-    mode = st.session_state.get("model_mode", "demo")
+    mode = st.session_state.get("model_mode", MODEL_MODE)
     aws_status = st.session_state.get("aws_status")
     is_sample = st.session_state.get("is_initial_sample", False)
 

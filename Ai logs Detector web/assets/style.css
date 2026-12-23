@@ -119,20 +119,6 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
     letter-spacing: 0.03em;
 }
 
-.real-banner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.7rem 1.05rem;
-    border-radius: 10px;
-    background: linear-gradient(90deg, rgba(16, 185, 129, 0.15) 0%, rgba(0, 212, 255, 0.06) 100%);
-    border: 1px solid rgba(16, 185, 129, 0.45);
-    color: #A7F3D0;
-    margin-bottom: 1.15rem;
-    font-size: 0.9rem;
-}
-
 /* Page Header */
 .soc-page-header {
     margin-bottom: 1.25rem;

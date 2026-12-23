@@ -1,6 +1,6 @@
 # Real Model Integration Guide
 
-This guide explains how the Machine Learning team replaces the temporary Demo Models with the trained **LSTM**, **BiLSTM**, and **LSTM Autoencoder** models without modifying any Streamlit frontend pages or AWS CloudWatch connectors.
+This guide documents the trained **LSTM**, **BiLSTM**, and **LSTM Autoencoder** checkpoints currently integrated in the web app. Inference uses event-ID sequences from the training vocabulary; it does not use the app's temporary numeric demo features.
 
 ---
 
@@ -11,7 +11,7 @@ Raw Logs (Manual Upload or AWS CloudWatch)
         │
         ▼
 preprocessing/processor.py  (LogPreprocessor)
-        │  - Uses config, feature order, sequence length, scaler, and encoders
+        │  - Parses with the bundled Drain model and original event vocabulary
         ▼
 models/predictor.py         (predict_logs / run_detection_pipeline)
         │
@@ -23,87 +23,69 @@ models/predictor.py         (predict_logs / run_detection_pipeline)
 
 ## Step 1: Add the Trained Model Files
 
-Place your exported model files inside `model_artifacts/`:
+The supplied checkpoints and matching metadata are already in `model_artifacts/`:
 
 | Registered Model | Default Model File | Format Notes |
 | --- | --- | --- |
-| `LSTM` | `model_artifacts/lstm_model.pt` | TorchScript (`torch.jit.script` / `torch.jit.trace`) recommended |
-| `BiLSTM` | `model_artifacts/bilstm_model.pt` | TorchScript recommended |
-| `LSTM Autoencoder` | `model_artifacts/lstm_autoencoder.pt` | TorchScript recommended |
+| `LSTM` | `best_lstm_model.pth` | `LogLSTMClassifier` state dict; 1,647 tokens, sequence length 10 |
+| `BiLSTM` | `best_bilstm_model.pth` | `BiLSTMModel` state dict; 1,647 tokens, sequence length 10 |
+| `LSTM Autoencoder` | `best_lstm_ae_model.pth` | `LSTMAutoencoder` state dict; settings in `lstm_ae_config.json` |
 
-> **Note:** If you export Keras (`.keras`/`.h5`), ONNX (`.onnx`), or a PyTorch `state_dict`, see Step 5 for updating `BaseRealModelAdapter.load_model()`.
+`lstm_results.json`, `bilstm_results.json`, and `lstm_ae_results.json` preserve the training-reported metrics. They are not required for inference.
 
 ---
 
-## Step 2: Add Preprocessing, Scaler, and Encoder Artifacts
+## Step 2: Include Training Preprocessing Artifacts
 
-Save the exact preprocessing artifacts used during training into `model_artifacts/`:
-
-- `lstm_scaler.joblib`, `bilstm_scaler.joblib`, `autoencoder_scaler.joblib` (e.g., `StandardScaler` or `MinMaxScaler` saved with `joblib.dump`)
-- `lstm_encoders.joblib`, `bilstm_encoders.joblib`, `autoencoder_encoders.joblib` (optional categorical encoders)
-
-If your trained models require additional or different feature extraction columns than `DEMO_FEATURE_COLUMNS`, implement your feature extractor inside `LogPreprocessor.extract_features()` in `preprocessing/processor.py` and list the exact ordered columns in each model's JSON config (Step 4).
+Raw log inference uses `vocab.json`, `drain3_miner.pkl`, and `preprocessing_config.json`, copied from the model's training preprocessing artifacts. `drain3` and `torch` are declared in `requirements.txt`. Keep the original training vocabulary: unknown events map to ID `0`. Already tokenized inputs can supply `token_ids` in record metadata and do not require Drain parsing.
 
 ---
 
 ## Step 3: Register Each Model
 
-Model filenames are centrally registered in `config.py` under `REAL_MODEL_REGISTRY`:
+Model filenames and configs are centrally registered in `config.py` under `REAL_MODEL_REGISTRY`. `bilstm_config.json` records the architecture and labels from the BiLSTM training materials. The LSTM uses one sigmoid probability from its BCE logit; the BiLSTM uses the anomaly class softmax probability and argmax class; the autoencoder uses per-sequence reconstruction cross-entropy and its configured threshold.
 
 ```python
 REAL_MODEL_REGISTRY = {
     "LSTM": {
-        "model_file": "lstm_model.pt",
+        "model_file": "best_lstm_model.pth",
         "scaler_file": "lstm_scaler.joblib",
         "encoder_file": "lstm_encoders.joblib",
         "config_file": "lstm_config.json",
         "framework": "pytorch",
     },
-    ...
+    "BiLSTM": {
+        "model_file": "best_bilstm_model.pth",
+        "scaler_file": "bilstm_scaler.joblib",
+        "encoder_file": "bilstm_encoders.joblib",
+        "config_file": "bilstm_config.json",
+        "framework": "pytorch",
+    },
+    "LSTM Autoencoder": {
+        "model_file": "best_lstm_ae_model.pth",
+        "scaler_file": "autoencoder_scaler.joblib",
+        "encoder_file": "autoencoder_encoders.joblib",
+        "config_file": "lstm_ae_config.json",
+        "framework": "pytorch",
+    },
 }
 ```
 
-Update filenames here if your exported artifact names differ.
+The optional scaler and encoder entries are retained for compatibility with the web adapter contract; these event-ID models do not use them.
 
 ---
 
-## Step 4: Configure Input Shape, Feature Order, and Sequence Length
+## Step 4: Configure Token Input and Sequence Length
 
-Create a configuration JSON file for each model in `model_artifacts/` (e.g., `model_artifacts/lstm_config.json`):
+Each model config records `vocab_size: 1647` and a sequence length of 10. The standalone LSTM config defines its 32-dimensional embedding, 64-unit LSTM, one-layer setup, padding ID, and 0.5 logit threshold. `bilstm_config.json` records its 64-dimensional embedding and hidden size, two output classes, 0.3 dropout, and label order. `lstm_ae_config.json` holds its embedding/hidden/latent dimensions, dropout, token-loss settings, labels, and validated error thresholds.
 
-```json
-{
-  "model_name": "LSTM",
-  "sequence_length": 16,
-  "threshold": 0.50,
-  "output_is_probability": false,
-  "feature_columns": [
-    "msg_length",
-    "token_count",
-    "digit_ratio",
-    "special_char_ratio",
-    "has_ip_address",
-    "has_failed_auth_kw",
-    "has_privilege_kw",
-    "has_error_kw",
-    "has_network_probe_kw",
-    "hour_of_day",
-    "time_delta_sec",
-    "burst_count_60s",
-    "failed_auth_burst_60s",
-    "ip_frequency",
-    "severity_hint"
-  ]
-}
-```
-
-- `sequence_length`: Controls the `(N, sequence_length, num_features)` tensor shape produced by `LogPreprocessor.prepare_sequences()`.
-- `feature_columns`: Guarantees strict column ordering aligned with your training pipeline and fitted scaler.
-- `threshold`: Decision cutoff (`score >= threshold` -> `"Anomaly"`, else `"Normal"`).
+- Event ID `0` is the training vocabulary's unknown ID and must not be remapped.
+- Model input shape is `(batch, 10)` integer event-ID windows, not the demo feature tensor.
+- Classifier thresholds and autoencoder reconstruction thresholds are model-specific and must stay in their matching JSON config.
 
 ### Optional: Real Evaluation Metrics (`Model Performance` Page)
 
-To populate the **Model Performance** page with genuine test-set evaluation metrics, create `model_artifacts/evaluation_metrics.json`:
+The **Model Performance** page reads the supplied `*_results.json` files. An optional combined `model_artifacts/evaluation_metrics.json` takes precedence:
 
 ```json
 {
@@ -125,32 +107,29 @@ To populate the **Model Performance** page with genuine test-set evaluation metr
 
 ## Step 5: Implement or Customize the Prediction Adapter
 
-Each model has its own adapter class in `models/real_models.py`:
+The reusable model definitions, strict state-dict loading, and token-sequence CLI are in `model_artifacts/predict_all.py`. The adapters in `models/real_models.py` feed those same models through the web pipeline and preserve one prediction per input log. For raw logs, the app forms a left-padded rolling window of the configured length ending at each record; pre-tokenized `token_ids` or `sequence` metadata is passed as a complete window.
 
-- `LSTMModelAdapter`
-- `BiLSTMModelAdapter`
-- `LSTMAutoencoderAdapter`
+The standalone CLI accepts pre-tokenized integer windows, using the same vocabulary and sequence length as training:
 
-Each adapter implements:
-1. `prepare_model_input(processed_logs)` -> builds the exact tensor shape expected by that model.
-2. `score_batch(model_input)` -> executes model forward pass and returns `(scores_1d, extra_info)`.
+```bash
+python model_artifacts/predict_all.py --input sequences.json --output predictions.json
+```
 
-If one of your models uses a different framework (e.g., TensorFlow/Keras or ONNX Runtime) or requires custom PyTorch `nn.Module` instantiation before `load_state_dict`, override `load_model()`, `prepare_model_input()`, and `score_batch()` on that model's adapter without changing `models/predictor.py` or any UI page.
+For example, `sequences.json` can be `{"sequences": [[12, 45, 18, 77, 9, 3, 21, 6, 11, 4]]}`. Use `--model LSTM` (repeatable) to run a subset. The CLI intentionally does not tokenize raw log text.
 
 ---
 
-## Step 6: Switch from Demo Mode to Real Mode
+## Step 6: Real Mode Default and Demo Mode
 
-You can enable Real Mode in any of three ways:
+The app defaults to Real Mode (`MODEL_MODE=real`) when no environment override is set. You can also choose the mode explicitly:
 
 1. **Environment / `.env`:**
    ```env
    MODEL_MODE=real
    ```
-2. **Code default in `config.py`:**
-   Update `MODEL_MODE = "real"`.
-3. **Runtime UI toggle:**
-   Go to **Settings** -> **Model Execution Mode** -> select **Real Mode**.
+   Use `MODEL_MODE=demo` to opt into the deterministic demo models.
+2. **Runtime UI toggle:**
+   Go to **Settings** -> **Model Execution Mode** -> select **Real Mode** or **Demo Mode**.
 
 > **Safety Check:** If any required artifact is missing when Real Mode runs, the system raises `MissingModelArtifactError` and displays an explicit error in the UI—it will never silently fall back to demo rules.
 
@@ -158,14 +137,16 @@ You can enable Real Mode in any of three ways:
 
 ## Step 7: Test Predictions
 
-Run a standalone check against `models/predictor.py`:
+Run a standalone check against the web pipeline with records that include `token_ids`, or supply logs for Drain parsing:
 
 ```python
 from models.predictor import run_detection_pipeline
 from utils.helpers import generate_sample_demo_logs
 
 batch = run_detection_pipeline(
-    raw_records=generate_sample_demo_logs(),
+    raw_records=[
+        {"timestamp": "2026-12-13T10:00:00Z", "message": "event 1", "token_ids": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
+    ],
     source_name="Integration Smoke Test",
     model_name="LSTM",
     model_mode="real",
@@ -179,6 +160,6 @@ print(batch.results_df.head())
 ## Step 8: Verify Dashboard Display
 
 1. Start the application: `streamlit run app.py`
-2. Confirm the top banner displays **REAL MODEL MODE — Trained Deep Learning Inference Active**.
+2. Confirm the sidebar displays **REAL MODE** and the Overview page has no Demo Mode warning.
 3. Open **Settings** and verify all models show `✅ Ready`.
 4. Open **Log Analysis**, analyze either a manual upload or AWS CloudWatch log group, and confirm **Overview**, **Detection Results**, **Anomaly Details**, and **Model Performance** display real inference outputs (`is_simulated=False`).

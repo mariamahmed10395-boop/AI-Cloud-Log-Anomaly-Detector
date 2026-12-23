@@ -214,6 +214,7 @@ def chart_model_comparison_bars(metrics_list: List[Dict[str, Any]], is_simulated
         ("Recall", "recall", COLOR_BLUE),
         ("F1-Score", "f1_score", COLOR_NORMAL),
         ("Accuracy", "accuracy", COLOR_AMBER),
+        ("ROC-AUC", "roc_auc", COLOR_ANOMALY),
     ]
 
     for label, key, color in metric_specs:
@@ -260,8 +261,15 @@ def chart_inference_time(metrics_list: List[Dict[str, Any]], is_simulated: bool)
     if not metrics_list:
         return _apply_soc_layout(fig, "Inference Latency")
 
-    names = [m["model_name"] for m in metrics_list]
-    times = [float(m.get("inference_time_ms_per_100", 0.0)) for m in metrics_list]
+    available = [
+        (m["model_name"], float(m["inference_time_ms_per_100"]))
+        for m in metrics_list
+        if m.get("inference_time_ms_per_100") is not None
+    ]
+    if not available:
+        return _apply_soc_layout(fig, "Inference Latency (Unavailable)")
+    names = [name for name, _ in available]
+    times = [value for _, value in available]
     fig.add_trace(
         go.Bar(
             x=times,

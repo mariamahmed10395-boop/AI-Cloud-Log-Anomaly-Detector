@@ -17,9 +17,11 @@ APP_SUBTITLE = "Linux & AWS CloudWatch Telemetry Anomaly Detection"
 APP_VERSION = "1.0.0"
 
 # Valid modes: "demo" | "real"
-DEFAULT_MODEL_MODE = os.getenv("MODEL_MODE", "demo").strip().lower()
+DEFAULT_MODEL_MODE = os.getenv("MODEL_MODE", "real").strip().lower()
 if DEFAULT_MODEL_MODE not in {"demo", "real"}:
-    DEFAULT_MODEL_MODE = "demo"
+    raise ValueError(
+        f"Invalid MODEL_MODE '{DEFAULT_MODEL_MODE}'. Expected 'demo' or 'real'."
+    )
 
 # Backward-compatible module constant required by architecture spec
 MODEL_MODE: str = DEFAULT_MODEL_MODE
@@ -62,7 +64,7 @@ MODEL_ARTIFACTS_DIR: Path = Path(
 # Expected artifact layout for Real Mode integration (configurable by ML team)
 REAL_MODEL_REGISTRY: Dict[str, Dict[str, str]] = {
     "LSTM": {
-        "model_file": "lstm_model.pt",
+        "model_file": "best_lstm_model.pth",
         "scaler_file": "lstm_scaler.joblib",
         "encoder_file": "lstm_encoders.joblib",
         "config_file": "lstm_config.json",
@@ -70,7 +72,7 @@ REAL_MODEL_REGISTRY: Dict[str, Dict[str, str]] = {
         "description": "Unidirectional sequence classifier for log event streams.",
     },
     "BiLSTM": {
-        "model_file": "bilstm_model.pt",
+        "model_file": "best_bilstm_model.pth",
         "scaler_file": "bilstm_scaler.joblib",
         "encoder_file": "bilstm_encoders.joblib",
         "config_file": "bilstm_config.json",
@@ -78,10 +80,10 @@ REAL_MODEL_REGISTRY: Dict[str, Dict[str, str]] = {
         "description": "Bidirectional LSTM capturing forward and backward log context.",
     },
     "LSTM Autoencoder": {
-        "model_file": "lstm_autoencoder.pt",
+        "model_file": "best_lstm_ae_model.pth",
         "scaler_file": "autoencoder_scaler.joblib",
         "encoder_file": "autoencoder_encoders.joblib",
-        "config_file": "autoencoder_config.json",
+        "config_file": "lstm_ae_config.json",
         "framework": "pytorch",
         "description": "Reconstruction-error sequence model for unsupervised anomaly scoring.",
     },

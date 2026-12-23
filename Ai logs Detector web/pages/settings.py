@@ -8,7 +8,7 @@ import pandas as pd
 import streamlit as st
 
 from aws.cloudwatch import detect_credential_sources
-from config import AWS_REGIONS, MODEL_ARTIFACTS_DIR, REAL_MODELS
+from config import AWS_REGIONS, MODEL_ARTIFACTS_DIR, MODEL_MODE, REAL_MODELS
 from models.predictor import get_available_models, run_detection_pipeline
 from models.real_models import check_real_model_artifacts
 from utils.helpers import generate_sample_demo_logs, render_page_header
@@ -27,7 +27,7 @@ def render() -> None:
     # --- Model Mode & Artifact Status ---
     with col_mode:
         st.subheader("1. Model Execution Mode")
-        current_mode = st.session_state.get("model_mode", "demo")
+        current_mode = st.session_state.get("model_mode", MODEL_MODE)
         selected_mode = st.radio(
             "Active Mode",
             ["demo", "real"],

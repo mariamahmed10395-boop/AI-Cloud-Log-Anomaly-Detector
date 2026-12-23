@@ -1,0 +1,28 @@
+{
+    "LSTM": {
+        "accuracy": 0.9887,
+        "precision": 0.9846,
+        "recall": 0.9846,
+        "f1_score": 0.9846,
+        "roc_auc": 0.9988,
+        "confusion_matrix": [
+            [
+                991,
+                9
+            ],
+            [
+                9,
+                577
+            ]
+        ],
+        "test_samples": 1586,
+        "unseen_test": {
+            "samples": 869,
+            "accuracy": 0.9793,
+            "precision": 0.9726,
+            "recall": 0.9726,
+            "f1_score": 0.9726,
+            "roc_auc": 0.9964
+        }
+    }
+}

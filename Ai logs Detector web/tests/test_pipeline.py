@@ -10,8 +10,8 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 from aws.cloudwatch import check_aws_connectivity, fetch_log_events, list_log_groups
-from config import DEMO_MODELS, REAL_MODELS
-from models.predictor import predict_logs, run_detection_pipeline
+from config import DEMO_MODELS, MODEL_ARTIFACTS_DIR, REAL_MODELS
+from models.predictor import predict_logs, predict_sequence_ensemble, run_detection_pipeline
 from models.real_models import MissingModelArtifactError, load_real_evaluation_metrics
 from preprocessing.processor import parse_uploaded_file, preprocess_logs
 
@@ -91,63 +91,176 @@ class TestDemoAndRealModels(unittest.TestCase):
             self.assertEqual(batch1.predictions[0]["prediction"], "Normal")
             self.assertEqual(batch1.predictions[-1]["prediction"], "Anomaly")
 
+    def test_real_sequence_ensemble_service_returns_all_models(self) -> None:
+        payload = predict_sequence_ensemble([[12, 45, 18, 77, 9, 3, 21, 6, 11, 4]])
+        self.assertFalse(payload["is_demo"])
+        self.assertFalse(payload["is_simulated"])
+        self.assertEqual(payload["model_mode"], "real")
+        self.assertEqual(payload["sequence_count"], 1)
+        self.assertEqual(set(payload["models"]), set(REAL_MODELS))
+        for result in payload["models"].values():
+            self.assertEqual(len(result["predictions"]), 1)
+            self.assertEqual(len(result["anomaly_probabilities"]), 1)
+
     def test_real_mode_missing_artifacts_raises_explicit_error(self) -> None:
         processed = preprocess_logs(self.records, source_name="UnitTest", pipeline_mode="real")
-        for rm in REAL_MODELS:
-            with self.assertRaises(MissingModelArtifactError):
-                predict_logs(processed, model_name=rm, model_mode="real")
+        with tempfile.TemporaryDirectory() as tmpdir:
+            with patch("models.real_models.MODEL_ARTIFACTS_DIR", Path(tmpdir)):
+                for rm in REAL_MODELS:
+                    with self.assertRaises(MissingModelArtifactError):
+                        predict_logs(processed, model_name=rm, model_mode="real")
 
-    def test_real_mode_end_to_end_with_mock_torchscript_artifact(self) -> None:
-        import joblib
+    def test_real_mode_end_to_end_with_token_checkpoints(self) -> None:
         import torch
-        from sklearn.preprocessing import StandardScaler
         from models.real_models import run_real_model
-        from preprocessing.processor import DEMO_FEATURE_COLUMNS
+        from model_artifacts.predict_all import (
+            BiLSTMModel,
+            LSTMAutoencoder,
+            LogAnomalyEnsemble,
+            LogLSTMClassifier,
+            ModelArtifactError,
+            compute_sequence_errors,
+        )
 
-        class TinyLSTM(torch.nn.Module):
-            def __init__(self, in_dim: int) -> None:
-                super().__init__()
-                self.lstm = torch.nn.LSTM(in_dim, 8, batch_first=True)
-                self.fc = torch.nn.Linear(8, 1)
-
-            def forward(self, x: torch.Tensor) -> torch.Tensor:
-                out, _ = self.lstm(x)
-                return self.fc(out[:, -1, :])
+        logits = torch.tensor([[[2.0, 0.0], [2.0, 0.0]]])
+        targets = torch.tensor([[0, 1]])
+        all_token_error = compute_sequence_errors(logits, targets)[0].item()
+        nonzero_token_error = compute_sequence_errors(logits, targets, ignore_zero=True)[0].item()
+        self.assertGreater(nonzero_token_error, all_token_error)
+        self.assertAlmostEqual(
+            compute_sequence_errors(logits, torch.zeros((1, 2), dtype=torch.long), ignore_zero=True)[0].item(),
+            0.0,
+        )
 
         with tempfile.TemporaryDirectory() as tmpdir:
             art = Path(tmpdir)
-            model = torch.jit.script(TinyLSTM(len(DEMO_FEATURE_COLUMNS)))
-            torch.jit.save(model, str(art / "lstm_model.pt"))
-
-            scaler = StandardScaler().fit([[0.0] * len(DEMO_FEATURE_COLUMNS), [1.0] * len(DEMO_FEATURE_COLUMNS)])
-            joblib.dump(scaler, art / "lstm_scaler.joblib")
-            (art / "lstm_config.json").write_text(
-                json.dumps(
-                    {
-                        "model_name": "LSTM",
-                        "sequence_length": 6,
-                        "threshold": 0.5,
-                        "feature_columns": DEMO_FEATURE_COLUMNS,
-                    }
+            with self.assertRaisesRegex(ModelArtifactError, "best_lstm_model.pth"):
+                LogAnomalyEnsemble(art).load_model("LSTM")
+            vocab_size = 12
+            config_by_model = {
+                "LSTM": {
+                    "vocab_size": vocab_size,
+                    "seq_len": 10,
+                    "sequence_length": 10,
+                    "embedding_size": 4,
+                    "hidden_size": 4,
+                    "num_layers": 1,
+                    "threshold": 0.5,
+                },
+                "BiLSTM": {
+                    "vocab_size": vocab_size,
+                    "seq_len": 10,
+                    "sequence_length": 10,
+                    "embedding_dim": 4,
+                    "hidden_dim": 4,
+                    "num_classes": 2,
+                    "dropout": 0.3,
+                    "threshold": 0.5,
+                    "labels": ["Normal", "Anomaly"],
+                },
+                "LSTM Autoencoder": {
+                    "vocab_size": vocab_size,
+                    "seq_len": 10,
+                    "sequence_length": 10,
+                    "embedding_dim": 4,
+                    "hidden_dim": 4,
+                    "latent_dim": 2,
+                    "dropout": 0.2,
+                    "threshold": 0.5,
+                    "sigmoid_scale": 1.0,
+                    "ignore_zero_in_loss": False,
+                    "labels": ["Normal", "Anomaly"],
+                },
+            }
+            model_by_name = {
+                "LSTM": (LogLSTMClassifier(vocab_size, 4, 4), "best_lstm_model.pth", "lstm_config.json"),
+                "BiLSTM": (BiLSTMModel(vocab_size, 4, 4), "best_bilstm_model.pth", "bilstm_config.json"),
+                "LSTM Autoencoder": (
+                    LSTMAutoencoder(vocab_size, 4, 4, 2),
+                    "best_lstm_ae_model.pth",
+                    "lstm_ae_config_2.json",
                 ),
-                encoding="utf-8",
-            )
-            processed = preprocess_logs(
-                self.records,
-                source_name="UnitTest Real",
-                pipeline_mode="real",
-                sequence_length=6,
-                feature_columns=DEMO_FEATURE_COLUMNS,
-                scaler=scaler,
-            )
-            res = run_real_model(processed, "LSTM", artifacts_dir=art)
-            self.assertFalse(res["is_simulated"])
-            self.assertEqual(len(res["predictions"]), len(self.records))
-            self.assertIsNone(res["predictions"][0]["severity"])
+            }
+            (art / "vocab.json").write_text(json.dumps({"<UNK>": 0}), encoding="utf-8")
+            for name, (model, checkpoint_name, config_name) in model_by_name.items():
+                torch.save(model.state_dict(), art / checkpoint_name)
+                (art / config_name).write_text(
+                    json.dumps(config_by_model[name]),
+                    encoding="utf-8",
+                )
+
+            records = [
+                {
+                    "timestamp": f"2026-12-13T10:00:{index:02d}Z",
+                    "message": f"token sequence {index}",
+                    "token_ids": list(range(1, 11)),
+                }
+                for index in range(2)
+            ]
+            for name in REAL_MODELS:
+                processed = preprocess_logs(
+                    records,
+                    source_name="UnitTest Real",
+                    pipeline_mode="real",
+                    sequence_length=10,
+                )
+                res = run_real_model(processed, name, artifacts_dir=art)
+                self.assertFalse(res["is_simulated"])
+                self.assertEqual(len(res["predictions"]), len(records))
+                self.assertIn("anomaly_probability", res["predictions"][0]["additional_outputs"])
+                self.assertIsNone(res["predictions"][0]["severity"])
+
+    def test_raw_log_tokenization_uses_training_vocabulary(self) -> None:
+        vocab = json.loads((MODEL_ARTIFACTS_DIR / "vocab.json").read_text(encoding="utf-8"))
+        linux_batch = run_detection_pipeline(
+            [{"timestamp": "2026-12-13T10:00:00Z", "message": "restart."}],
+            "Linux logs",
+            "LSTM",
+            model_mode="real",
+        )
+        self.assertEqual(
+            linux_batch.predictions[0]["additional_outputs"]["input_sequence"][-1],
+            vocab["linux:1"],
+        )
+
+        aws_token = next(key for key in vocab if key.startswith("aws:"))
+        event = aws_token[len("aws:") :].split()
+        source, event_name = event[1], event[2]
+        user_type = event[3].split("=", 1)[1]
+        status = event[4].split("=", 1)[1]
+        aws_batch = run_detection_pipeline(
+            [
+                {
+                    "timestamp": "2026-12-13T10:00:00Z",
+                    "message": "CloudTrail event",
+                    "eventSource": f"{source}.amazonaws.com",
+                    "eventName": event_name,
+                    "userIdentity": {"type": user_type},
+                    "errorCode": "" if status == "OK" else status,
+                }
+            ],
+            "AWS CloudWatch",
+            "LSTM",
+            model_mode="real",
+        )
+        self.assertEqual(
+            aws_batch.predictions[0]["additional_outputs"]["input_sequence"][-1],
+            vocab[aws_token],
+        )
 
     def test_real_evaluation_metrics_missing_returns_none(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             self.assertIsNone(load_real_evaluation_metrics(Path(tmpdir)))
+
+    def test_real_training_results_feed_performance_metrics(self) -> None:
+        payload = load_real_evaluation_metrics()
+        self.assertIsNotNone(payload)
+        self.assertFalse(payload["is_simulated"])
+        metrics = {item["model_name"]: item for item in payload["models"]}
+        self.assertEqual(metrics["BiLSTM"]["accuracy"], 0.9905)
+        self.assertEqual(metrics["BiLSTM"]["f1_score"], 0.9873)
+        self.assertEqual(metrics["BiLSTM"]["roc_auc"], 0.9994)
+        self.assertIsNone(metrics["BiLSTM"]["inference_time_ms_per_100"])
 
 
 class TestAWSCloudWatchIntegration(unittest.TestCase):
@@ -182,7 +295,12 @@ class TestAWSCloudWatchIntegration(unittest.TestCase):
         }
 
         mock_session = MagicMock()
-        mock_session.client.side_effect = lambda svc, **kwargs: mock_sts if svc == "sts" else mock_logs
+
+        def mock_aws_client(service: str, **client_kwargs):
+            self.assertEqual(client_kwargs.get("region_name"), "us-east-1")
+            return mock_sts if service == "sts" else mock_logs
+
+        mock_session.client.side_effect = mock_aws_client
 
         with patch("aws.cloudwatch._build_session", return_value=(mock_session, "UnitTest")):
             status = check_aws_connectivity("us-east-1")

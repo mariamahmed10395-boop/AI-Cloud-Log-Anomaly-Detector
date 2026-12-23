@@ -11,7 +11,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-from config import APP_SUBTITLE, APP_TITLE, APP_VERSION, BASE_DIR, NAV_PAGES
+from config import APP_SUBTITLE, APP_TITLE, APP_VERSION, BASE_DIR, MODEL_MODE, NAV_PAGES
 from pages import (
     anomaly_details,
     detection_results,
@@ -64,7 +64,7 @@ def _render_sidebar() -> None:
         st.divider()
         st.caption("PLATFORM STATUS")
 
-        mode = st.session_state.get("model_mode", "demo")
+        mode = st.session_state.get("model_mode", MODEL_MODE)
         selected_model = st.session_state.get("selected_model", "Demo LSTM")
         aws_status = st.session_state.get("aws_status")
         batch = get_active_batch()
@@ -105,7 +105,7 @@ def main() -> None:
     initialize_session_state()
     _render_sidebar()
 
-    mode = st.session_state.get("model_mode", "demo")
+    mode = st.session_state.get("model_mode", MODEL_MODE)
     is_sample = st.session_state.get("is_initial_sample", False)
     render_mode_banner(mode, is_initial_sample=is_sample)
 

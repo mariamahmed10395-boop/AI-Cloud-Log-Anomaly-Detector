@@ -1,0 +1,19 @@
+{
+    "vocab_size": 1647,
+    "seq_len": 10,
+    "embedding_dim": 64,
+    "hidden_dim": 64,
+    "latent_dim": 32,
+    "dropout": 0.2,
+    "ignore_zero_in_loss": false,
+    "labels": [
+        "Normal",
+        "Anomaly"
+    ],
+    "best_epoch": 39,
+    "best_val_loss": 2.458229,
+    "threshold": 6.73597,
+    "p95_threshold": 7.424493,
+    "val_normal_median": 0.613578,
+    "sigmoid_scale": 2.642476
+}

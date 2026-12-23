@@ -19,7 +19,7 @@ def load_css(css_path: Path) -> None:
 
 
 def render_mode_banner(model_mode: str, is_initial_sample: bool = False) -> None:
-    """Render a prominent banner distinguishing Demo Simulation from Real Model Mode."""
+    """Render the Demo Mode warning; Real Mode intentionally has no banner."""
     if model_mode == "demo":
         sample_note = (
             "<span>Displaying initial sample telemetry until you run an upload or CloudWatch analysis.</span>"
@@ -31,16 +31,6 @@ def render_mode_banner(model_mode: str, is_initial_sample: bool = False) -> None
             <div class="demo-banner">
                 <div><strong>⚠️ DEMO MODE — Simulated AI Predictions</strong></div>
                 <div style="font-size:0.84rem; opacity:0.95;">{sample_note}</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-    else:
-        st.markdown(
-            """
-            <div class="real-banner">
-                <div><strong>✅ REAL MODEL MODE — Trained Deep Learning Inference Active</strong></div>
-                <div style="font-size:0.84rem; opacity:0.95;">Predictions are computed from trained model artifacts in <code>model_artifacts/</code>.</div>
             </div>
             """,
             unsafe_allow_html=True,

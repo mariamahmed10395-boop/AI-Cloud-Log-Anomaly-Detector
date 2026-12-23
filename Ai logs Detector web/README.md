@@ -13,7 +13,7 @@ A modular cybersecurity / SOC analytics web application built with **Python**, *
   - **Manual Log Upload**: Validated parsing for `CSV`, `JSON` (arrays, wrapped objects, NDJSON), and `TXT` (syslog, ISO-8601, plain logs).
   - **AWS CloudWatch Logs Integration**: Live Boto3 retrieval with region selection, cached log group listing, time-range filtering, and read-only credential support.
 - **Shared Preprocessing Pipeline**: Identical parsing, cleaning, feature extraction, normalization, and sequence windowing for both manual and AWS inputs.
-- **Demo Mode & Real Model Architecture**: Fully functional immediately with three deterministic simulated models (`Demo LSTM`, `Demo BiLSTM`, `Demo LSTM Autoencoder`), architected for zero-UI-change swap-in of real trained models (`LSTM`, `BiLSTM`, `LSTM Autoencoder`).
+- **Demo and Real Model Modes**: Deterministic simulated models for demos, plus integrated trained LSTM, BiLSTM, and LSTM Autoencoder checkpoints for real event-sequence inference.
 
 ---
 
@@ -75,7 +75,7 @@ project/
 │   └── session_manager.py      # Centralized Streamlit session state management
 ├── assets/
 │   └── style.css               # Custom dark SOC CSS styling
-├── model_artifacts/            # Place trained models, scalers & configs here
+├── model_artifacts/            # Trained checkpoints, configs, vocabulary & Drain parser
 ├── tests/
 │   └── test_pipeline.py        # Automated unit & integration tests
 ├── requirements.txt
@@ -109,7 +109,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-By default, the app starts in **Demo Mode** (`MODEL_MODE=demo`) and displays an initial sample dataset computed through the shared pipeline.
+By default, the app starts in **Real Mode** (`MODEL_MODE=real`) with all trained model artifacts enabled. Select Demo Mode from **Settings** to load the simulated sample dataset.
 
 ---
 
@@ -168,17 +168,14 @@ Minimum recommended read-only IAM policy:
 
 ---
 
-## 10. How to Replace Demo Models with Real Models
+## 10. Real Model Integration
 
-See **[MODEL_INTEGRATION.md](MODEL_INTEGRATION.md)** for the full step-by-step ML engineering guide covering:
-- Saving `.pt` model files and `.joblib` scalers/encoders in `model_artifacts/`
-- Writing `<model>_config.json` with exact `feature_columns`, `sequence_length`, and `threshold`
-- Customizing `models/real_models.py` adapters if needed
+The three trained checkpoints and their configs are already installed in `model_artifacts/`. Real inference uses the original 1,647-event vocabulary and Drain parser; see **[MODEL_INTEGRATION.md](MODEL_INTEGRATION.md)** for the model input contract, CLI, and artifact details.
 
 ---
 
 ## 11. How to Switch to Real Mode
 
-1. Place all required trained model files and config JSONs in `model_artifacts/`.
-2. Set `MODEL_MODE=real` in `.env` (or `config.py`), or toggle **Real Mode** on the **Settings** page.
-3. Verify readiness indicators show `✅ Ready` in **Settings**, then run log analysis normally.
+1. Set `MODEL_MODE=real` in `.env` (or toggle **Real Mode** on the **Settings** page).
+2. Verify readiness indicators show `✅ Ready` in **Settings**.
+3. Run log analysis normally; raw input is mapped using the bundled training vocabulary and parser.

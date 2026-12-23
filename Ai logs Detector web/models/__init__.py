@@ -4,6 +4,7 @@ from models.predictor import (
     PredictionBatch,
     get_available_models,
     predict_logs,
+    predict_sequence_ensemble,
     run_detection_pipeline,
 )
 from models.real_models import (
@@ -21,5 +22,6 @@ __all__ = [
     "get_available_models",
     "load_real_evaluation_metrics",
     "predict_logs",
+    "predict_sequence_ensemble",
     "run_detection_pipeline",
 ]

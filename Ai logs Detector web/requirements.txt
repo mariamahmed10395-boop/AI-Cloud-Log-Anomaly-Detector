@@ -7,3 +7,5 @@ botocore>=1.34.0
 scikit-learn>=1.5.0
 python-dotenv>=1.0.0
 joblib>=1.4.0
+torch>=2.0.0
+drain3>=0.9.11

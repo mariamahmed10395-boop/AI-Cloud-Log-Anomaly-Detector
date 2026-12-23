@@ -5,6 +5,7 @@ from __future__ import annotations
 import pandas as pd
 import streamlit as st
 
+from config import MODEL_MODE
 from models.demo_models import get_demo_benchmark_metrics
 from models.real_models import load_real_evaluation_metrics
 from utils.helpers import render_page_header
@@ -22,7 +23,7 @@ def render() -> None:
         "Evaluate Precision, Recall, F1-Score, Accuracy, Confusion Matrix, and Inference Latency.",
     )
 
-    mode = st.session_state.get("model_mode", "demo")
+    mode = st.session_state.get("model_mode", MODEL_MODE)
 
     if mode == "demo":
         payload = get_demo_benchmark_metrics()
@@ -31,10 +32,10 @@ def render() -> None:
         payload = load_real_evaluation_metrics()
         if payload is None:
             st.error(
-                "Real Mode is active, but `model_artifacts/evaluation_metrics.json` has not been provided by the ML team yet."
+                "Real Mode is active, but no real evaluation results were found in `model_artifacts/`."
             )
             st.info(
-                "To display genuine evaluation metrics in Real Mode, export your test-set evaluation results to "
+                "Add the model-specific `*_results.json` files or export combined test-set metrics to "
                 "`model_artifacts/evaluation_metrics.json` following the schema in `MODEL_INTEGRATION.md`. "
                 "The dashboard intentionally refuses to fabricate real-world evaluation numbers."
             )
@@ -57,7 +58,12 @@ def render() -> None:
                 "Recall": f"{m['recall']:.3f}" if m.get("recall") is not None else "N/A",
                 "F1-Score": f"{m['f1_score']:.3f}" if m.get("f1_score") is not None else "N/A",
                 "Accuracy": f"{m['accuracy']:.3f}" if m.get("accuracy") is not None else "N/A",
-                "Inference (ms / 100 events)": f"{m.get('inference_time_ms_per_100', 0.0):.1f}",
+                "ROC-AUC": f"{m['roc_auc']:.3f}" if m.get("roc_auc") is not None else "N/A",
+                "Inference (ms / 100 events)": (
+                    f"{m['inference_time_ms_per_100']:.1f}"
+                    if m.get("inference_time_ms_per_100") is not None
+                    else "N/A"
+                ),
                 "Data Origin": "Simulated Placeholder" if is_sim else "Real Test Evaluation",
             }
         )

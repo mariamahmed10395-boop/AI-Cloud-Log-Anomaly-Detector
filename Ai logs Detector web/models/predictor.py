@@ -7,6 +7,7 @@ trained Deep Learning model weights.
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 
@@ -16,6 +17,8 @@ from config import DEMO_MODELS, MODEL_MODE, REAL_MODELS
 from models.demo_models import run_demo_model
 from models.real_models import get_real_model_adapter, run_real_model
 from preprocessing.processor import ProcessedLogs, preprocess_logs
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -35,7 +38,9 @@ class PredictionBatch:
 
 def get_available_models(model_mode: Optional[str] = None) -> List[str]:
     """Return selectable model names for the active mode."""
-    mode = (model_mode or MODEL_MODE).strip().lower()
+    mode = (MODEL_MODE if model_mode is None else model_mode).strip().lower()
+    if mode not in {"demo", "real"}:
+        raise ValueError(f"Invalid MODEL_MODE '{mode}'. Expected 'demo' or 'real'.")
     return list(REAL_MODELS) if mode == "real" else list(DEMO_MODELS)
 
 
@@ -89,7 +94,7 @@ def predict_logs(
         model_name: Selected model name (Demo or Real depending on mode).
         model_mode: Optional override ('demo' or 'real'); defaults to `config.MODEL_MODE`.
     """
-    mode = (model_mode or MODEL_MODE).strip().lower()
+    mode = (MODEL_MODE if model_mode is None else model_mode).strip().lower()
     if mode not in {"demo", "real"}:
         raise ValueError(f"Invalid MODEL_MODE '{mode}'. Expected 'demo' or 'real'.")
 
@@ -141,7 +146,9 @@ def run_detection_pipeline(
     sequence length, scaler, encoders) before executing `preprocess_logs` so both
     manual uploads and AWS CloudWatch records use identical model-aligned preprocessing.
     """
-    mode = (model_mode or MODEL_MODE).strip().lower()
+    mode = (MODEL_MODE if model_mode is None else model_mode).strip().lower()
+    if mode not in {"demo", "real"}:
+        raise ValueError(f"Invalid MODEL_MODE '{mode}'. Expected 'demo' or 'real'.")
 
     if mode == "real":
         adapter = get_real_model_adapter(model_name)
@@ -163,3 +170,20 @@ def run_detection_pipeline(
         )
 
     return predict_logs(processed_logs=processed, model_name=model_name, model_mode=mode)
+
+
+def predict_sequence_ensemble(sequences: Any) -> Dict[str, Any]:
+    """Run all three trained models on fixed-length event-ID sequences."""
+    from model_artifacts.predict_all import LogAnomalyEnsemble
+
+    try:
+        result = LogAnomalyEnsemble().predict(sequences)
+    except (ImportError, OSError, RuntimeError, TypeError, ValueError):
+        logger.exception("Real ensemble sequence inference failed")
+        raise
+    return {
+        **result,
+        "model_mode": "real",
+        "is_demo": False,
+        "is_simulated": False,
+    }

@@ -1,0 +1,20 @@
+{
+  "model_name": "BiLSTM",
+  "architecture": "BiLSTMModel",
+  "dataset": "prepared_dataset.npz",
+  "vocab_size": 1647,
+  "seq_len": 10,
+  "sequence_length": 10,
+  "embedding_dim": 64,
+  "hidden_dim": 64,
+  "num_layers": 1,
+  "num_classes": 2,
+  "dropout": 0.3,
+  "padding_idx": 0,
+  "labels": [
+    "Normal",
+    "Anomaly"
+  ],
+  "threshold": 0.5,
+  "output_type": "softmax"
+}
