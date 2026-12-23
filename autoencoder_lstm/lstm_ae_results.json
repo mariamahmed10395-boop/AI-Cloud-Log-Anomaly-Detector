@@ -1,0 +1,16 @@
+{
+    "LSTM_Autoencoder": {
+        "best_epoch": 39,
+        "best_val_loss": 2.4582,
+        "accuracy": 0.9508,
+        "roc_auc": 0.9802,
+        "macro_precision": 0.9487,
+        "macro_recall": 0.9455,
+        "macro_f1": 0.947,
+        "anomaly_precision": 0.941,
+        "anomaly_recall": 0.9249,
+        "anomaly_f1": 0.9329,
+        "threshold": 6.736,
+        "model_size_mb": 1.045
+    }
+}
