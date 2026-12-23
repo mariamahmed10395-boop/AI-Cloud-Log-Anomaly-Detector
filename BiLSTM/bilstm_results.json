@@ -1,0 +1,11 @@
+{
+    "BiLSTM": {
+        "accuracy": 0.9905,
+        "macro_precision": 0.9884,
+        "macro_recall": 0.9914,
+        "macro_f1": 0.9899,
+        "anomaly_precision": 0.9798,
+        "anomaly_recall": 0.9949,
+        "anomaly_f1": 0.9873
+    }
+}
