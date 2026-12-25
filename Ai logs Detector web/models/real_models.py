@@ -20,7 +20,6 @@ from abc import ABC, abstractmethod
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-import joblib
 import numpy as np
 
 from config import MODEL_ARTIFACTS_DIR, REAL_MODEL_REGISTRY
@@ -33,6 +32,10 @@ _SYSLOG_HEADER_RE = re.compile(
 )
 _IP_RE = re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b")
 _HEX_RE = re.compile(r"\b0x[0-9a-fA-F]+\b")
+_AWS_TEXT_RE = re.compile(
+    r"^(?:aws:)?AWS\s+(\S+)\s+(\S+).*?\buser=(\S+).*?\bstatus=(\S+)",
+    re.IGNORECASE,
+)
 
 
 class RealModelIntegrationError(Exception):
@@ -322,15 +325,28 @@ def _raw_log_token(
     vocab: Dict[str, int],
     miner: Any,
 ) -> int:
+    raw_text = str(text).strip()
+    if raw_text in vocab:
+        return int(vocab[raw_text])
+
     if not metadata.get("eventSource") and (
         "aws" in source_name.lower() or "cloudwatch" in source_name.lower()
     ):
         try:
-            parsed = json.loads(text)
+            parsed = json.loads(raw_text)
         except json.JSONDecodeError:
             parsed = None
         if isinstance(parsed, dict):
             metadata = {**parsed, **metadata}
+
+    if not metadata.get("eventSource"):
+        aws_match = _AWS_TEXT_RE.match(raw_text)
+        if aws_match:
+            svc, event_name, user_type, status = aws_match.groups()
+            token = _clean_event_text(
+                f"AWS {svc} {event_name} user={user_type} status={status}"
+            )
+            return int(vocab.get(f"aws:{token}", 0))
 
     event_source = str(metadata.get("eventSource", "")).split(".")[0]
     event_name = str(metadata.get("eventName") or "UnknownEvent")
@@ -346,7 +362,7 @@ def _raw_log_token(
         )
         return int(vocab.get(f"aws:{token}", 0))
 
-    message = _SYSLOG_HEADER_RE.sub("", str(text).strip())
+    message = _SYSLOG_HEADER_RE.sub("", raw_text)
     message = _clean_event_text(message)
     cluster = miner.match(message, full_search_strategy="fallback")
     token = "linux:unknown" if cluster is None else f"linux:{cluster.cluster_id}"
@@ -397,13 +413,29 @@ def _prepare_event_sequences(
                 continue
             token_id = _map_event_id(raw_ids[0], vocab, vocab_size)
 
+        raw_record_source = str(record.get("source") or "").strip()
+        if metadata.get("source_type"):
+            row_source = str(metadata["source_type"]).strip()
+        elif raw_record_source and not raw_record_source.lower().startswith("manual upload"):
+            row_source = raw_record_source
+        else:
+            row_source = str(processed_logs.source_name or raw_record_source).strip()
+
+        if token_id is None and row_source.lower() == "linux":
+            tid = metadata.get("template_id")
+            if tid is not None and str(tid).strip() != "":
+                tid_str = str(tid).strip()
+                tid_key = tid_str if tid_str in vocab else f"linux:{tid_str.split('.')[0]}"
+                if tid_key in vocab:
+                    token_id = vocab[tid_key]
+
         if token_id is None:
             if miner is None:
                 miner = _load_drain_miner(artifacts_dir)
             token_id = _raw_log_token(
                 original_log,
                 metadata,
-                processed_logs.source_name,
+                row_source,
                 vocab,
                 miner,
             )

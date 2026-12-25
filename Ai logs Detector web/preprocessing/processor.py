@@ -71,6 +71,7 @@ _TIMESTAMP_FIELD_CANDIDATES = (
 )
 _MESSAGE_FIELD_CANDIDATES = (
     "message",
+    "event_message",
     "msg",
     "log",
     "raw_log",
@@ -184,7 +185,7 @@ def _normalize_dict_record(row: Dict[str, Any], source_label: str) -> Optional[D
     return {
         "timestamp": str(ts_val).strip(),
         "message": message,
-        "source": str(row.get("source") or source_label),
+        "source": str(row.get("source") or "").strip() or str(row.get("source_type") or "").strip() or source_label,
         "level": str(row.get(lvl_key, "")).strip() if lvl_key else "",
         "host": str(row.get(host_key, "")).strip() if host_key else "",
         "metadata": metadata,
